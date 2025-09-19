@@ -29,7 +29,14 @@ The criteria for the categorization of a hallmark are:
 
 Senescent cells arise when normal cells incur stress or damage, such as DNA damage or abnormal growth signals, leading to a stable cell cycle arrest. Unlike quiescent (temporarily inactive) cells, senescent cells cannot re-enter the cell cycle in response to growth signals. Senescence is a normal physiological process and plays roles in tumor suppression, wound healing, embryonic development, and tissue repair.
 
-Biomarkers commonly associated with senescence include stable cell cycle arrest (usually via p53/p21 and p16INK4A pathways), altered gene expression, chromatin reorganization (often with the formation of senescence-associated heterochromatin foci or SAHF), and the secretion of inflammatory molecules called the senescence-associated secretory phenotype (SASP).
+Biomarkers commonly associated with senescence include:
+* stable cell cycle arrest (usually via p53/p21 and p16INK4A pathways);
+* altered gene expression;
+* chromatin reorganization (often with the formation of senescence-associated heterochromatin foci or SAHF);
+* increased senescence associated Beta-galactosidase activity;
+* absence of proliferative marker MKI67;
+* tumor supressors;
+* secretion of inflammatory molecules called the senescence-associated secretory phenotype (SASP).
 
 SASP factors include cytokines, growth factors, and proteases, which can have both positive and negative effects on neighboring cells and the tissue microenvironment.
 
@@ -68,12 +75,19 @@ RNA processing includes capping, splicing, editing, transport, translation, and 
 
 Senescent cells, which accumulate with age, show prominent abnormalities in their RNA processing machinery—especially a loss of control over splicing and RNA stability. Such dysfunction contributes to the acquisition of the senescence-associated secretory phenotype (SASP), where senescent cells secrete a range of inflammatory and deleterious factors, exacerbating tissue aging and disease.
 
+### Splice factors
+
+Splicing factors are specialized proteins that facilitate the removal of introns from precursor messenger RNA (pre-mRNA) and the ligation of exons to produce mature mRNA—a process known as RNA splicing. They constitute the spliceosome, with some being core factors (extremely important) and others accessory factors (less important/more specialized).
+
 * It has been shown that the pathways that regulate alternative splicing are amongst the major pathways disrupted by age in multiple human populations.
 
 > Sidebar: Ageing in naked mole rats is not affected by the changes in splicing factor expression and its downstream effects. **Why??**
 > > Enhanced Senescent Cell Clearance
+
 > > Stable Genomic and Transcriptomic Maintenance
+
 > > Unique Epigenetic and RNA Regulation
+
 > > Resistant to Senescence-Associated Transcriptomic Changes
 
 Downregulation of RNA splicing factors, such as SRSF7, can actively cause cellular senescence rather than simply being a consequence of it. Research shows that reduced expression of splicing factors leads to altered alternative splicing of key regulatory genes, generating splice variants that induce senescence phenotypes, also leading to multiple types of cellular stress.
@@ -82,11 +96,41 @@ On the other hand, senescence itself can exacerbate splicing deregulation as par
 
 <img width="835" height="610" alt="Explains Everything About The Celular Biology Of Ageing Hallmarks" src="https://github.com/user-attachments/assets/86e83bc6-4d08-45b0-9290-f90d904746aa" />
 
-Specifically:
+For example:
 
-* Many pro-inflammatory cytokines are regulated by A-rich elements in their 3' untranslated regions. Dysregulated expression of splicing factor can thus alter the negative regulation of SASP factors, leading to unduction of chronic levels of inflammation.
+* Many pro-inflammatory cytokines are regulated by A-rich elements in their 3' untranslated regions. Dysregulated expression of splicing factor can thus alter the negative regulation of SASP factors, leading to induction of chronic levels of inflammation.
 
 * The ability to shuttle processed RNAs to the cytoplasm for translation or storage is a key component of the quality control of gene expression. Defects in this process lead to the accumulation of aberrant or mislocalised RNAs in the cell and are commonly observed in neurodegenerative disease.
+
+* During aging, chronic and repeated activation of key signaling pathways such as AKT (cell growth/stress responses/etc.) and ERK (growth signals/stress/inflammation) negatively regulates splicing factor expression through the action of transcription factors ETV6 and FOXO1, functioning as negative regulators, suppressing the transcription of splicing factor genes, thereby reducing their expression.
+
+Early studies sugest that some splicing factors can be upregulated by treating with polyphenol resveratrol (associated with healthspan benefits).
+
+### Intron retention
+
+Intron retention is a specific type of alternative RNA splicing where an intron, which is normally removed during pre-mRNA processing, is instead retained within the mature mRNA transcript.
+
+The retained intron can alter the coding potential of the mRNA, sometimes resulting in premature stop codons and degradation of the transcript through nonsense-mediated decay (NMD). But it also contributes to transcriptome diversity.
+
+Intron retention has been reported to progressively accumulate during the erythropoiesis process, it characterizes many cancer transcriptomes since it has the potential to cancel tumor supressor genes.
+
+> RNA-binding proteins, like splicing factors, are extremely involved in the Intron retention regulation. 
+
+Genes with regulated intron retention have links to senescence, since altered intron retention negatively correlates with changes of gene expression during senescence.
+
+Both regulated introns (introns whose retention is dynamically controlled) and constitutively retained introns (introns that are always retained) bind RNA-binding proteins (RBPs) more densely compared to introns that are normally spliced out.
+
+Furthermore, the density of RBP binding is lower in regulated introns than in constitutively retained introns. This suggests that the splicing of regulated introns is more susceptible to changes in the levels or activity of RBPs during senescence. In other words, because regulated introns have fewer RBPs bound, their splicing efficiency can fluctuate more with changes in RBP expression, making them more sensitive to the cellular environment during aging or senescence.
+
+For example:
+
+* U2AF1 (U2 small nuclear RNA auxiliary factor 1) is a crucial splicing factor that recognizes the 3' splice site of introns during pre-mRNA splicing. It helps recruit the spliceosome to accurately remove introns from pre-mRNA transcripts. When U2AF1 levels decrease, as observed in aging or senescent cells, the efficiency of intron removal is impaired, resulting in widespread retention of introns in many mRNAs. This pushes cells toward a senescent phenotype characterized by stable cell cycle arrest and altered function.
+
+* The intron retention mediated by reduced U2AF1 on the gene CPNE1 contributes specifically to the induction of senescence.
+
+
+END (FOR QUESTIONS): Whether dynamic changes of intron retention play a causal role to senescence and which RNA-binding proteins regulate global intron retention and senescence remain elusive.
+
 
 
 
