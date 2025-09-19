@@ -1,4 +1,4 @@
-## What are the hallmarks of aging?
+## What are hallmarks of aging?
 
 They are a series of basic health maintenance mechanisms that together describe the molecular, cellular and systemic effects that drive or results from the ageing process in multiple species. 
 
@@ -7,7 +7,7 @@ The criteria for the categorization of a hallmark are:
 2. Its experimental induction should results in accelerated ageing;
 3. its experimental abrogation should bring about improvement to aspects of the ageing phenotype.
 
-### These are the discussed hallmarks of aging
+### These are the established hallmarks of aging
 
 > As proposed by López-Otín et al., 2013
 * Genomic instability
