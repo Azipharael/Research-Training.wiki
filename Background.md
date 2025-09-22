@@ -37,12 +37,14 @@ Senescence is a normal physiological process and plays roles in tumor suppressio
 
 Biomarkers commonly associated with senescence include:
 * stable cell cycle arrest (usually via p53/p21 and p16INK4A pathways);
+> p16 mRNA levels can also be unstable or low, and vary dynamically depending on cell type. 
 * altered gene expression;
 * chromatin reorganization (often with the formation of senescence-associated heterochromatin foci or SAHF);
 * increased senescence associated Beta-galactosidase activity;
 * absence of proliferative marker MKI67;
 * tumor supressors;
-* secretion of inflammatory molecules called the senescence-associated secretory phenotype (SASP).
+* expression of immune genes which lead to the secretion of inflammatory molecules called the senescence-associated secretory phenotype (SASP).
+> This expression of immune genes by non-immune senescent cells modulates the tissue microenvironment and can recruit immune cells for clearance or contribute to chronic inflammation if senescent cells persist.
 
 SASP factors include cytokines, growth factors, and proteases, which can have both positive and negative effects on neighboring cells and the tissue microenvironment.
 
