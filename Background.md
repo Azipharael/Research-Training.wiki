@@ -46,7 +46,11 @@ Biomarkers commonly associated with senescence include:
 * expression of immune genes which lead to the secretion of inflammatory molecules called the senescence-associated secretory phenotype (SASP).
 > This expression of immune genes by non-immune senescent cells modulates the tissue microenvironment and can recruit immune cells for clearance or contribute to chronic inflammation if senescent cells persist.
 
+![fimmu-13-1019313-g004](https://github.com/user-attachments/assets/6b26c497-0cdb-499d-9625-8d746ac8fb88)
+
 SASP factors include cytokines, growth factors, and proteases, which can have both positive and negative effects on neighboring cells and the tissue microenvironment.
+
+
 
 While senescence prevents potentially cancerous cells from proliferating, accumulated senescent cells can promote aging, tissue degeneration, and chronic inflammatory diseases. Their selective removal has been demonstrated to result in improved lifespan and healspan in animal models.
 
@@ -156,4 +160,23 @@ These signatures are used in combination or separately to detect, quantify, and 
 
 SenMayo is notable for its robust performance across tissues and species in identifying senescence in various contexts, but it can be described as "noisy" because it reflects the complex, heterogeneous, and context-dependent biology of senescence rather than a narrowly defined set of consistent markers.
 
+# Senotypes
+
+Senotypes refer to specific molecular or phenotypic subtypes of senescent cells that display distinct characteristics, behaviors, or gene expression profiles within the broader category of cellular senescence. They help classify senescent cells beyond a single universal marker, aiding in understanding their diverse roles in aging, disease, and tissue remodeling.
+
+Identifying senotypes often involves profiling gene expression, epigenetic changes, secretome composition, and functional properties, allowing targeted therapeutic or diagnostic approaches tailored to different senescence forms.
+
+* Replicative Senescence: Classic senescence due to telomere shortening after repeated cell divisions, leading to permanent cell cycle arrest. This type was first described by Hayflick and is common in aging cells.
+
+* Oncogene-Induced Senescence (OIS): Triggered by aberrant activation of oncogenes such as Ras or BRAF, acting as a tumor suppressive mechanism by halting potentially cancerous cells.
+
+* Stress-Induced Premature Senescence (SIPS): Caused by various acute stressors such as oxidative stress or DNA damage unrelated to telomere shortening, common in aging and pathological conditions.
+
+* Therapy-Induced Senescence (TIS): Senescence induced by chemotherapeutic or radiation treatments, similar to SIPS, impacting tumor and surrounding normal cells.
+
+There are also different senotypes based with more emphasis on gene expression and inflammatory profiles, like:
+
+* Type-A senescence: Highly proinflammatory, enriched in immune cell chemotaxis, cytokine, and TNF signaling pathways (typical SASP features).
+
+* Type-B senescence: Enriched for innate immune response pathways like NOD-like receptor signaling but less proinflammatory compared to type-A.
 
