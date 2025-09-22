@@ -4,8 +4,8 @@ They are a series of basic health maintenance mechanisms that together describe 
 
 The criteria for the categorization of a hallmark are:
 1. It should occur during normal ageing;
-2. Its experimental induction should results in accelerated ageing;
-3. its experimental abrogation should bring about improvement to aspects of the ageing phenotype.
+2. Its experimental induction should result in accelerated ageing;
+3. Its experimental abrogation (lysis) should bring about improvement to aspects of the ageing phenotype.
 
 ### These are the established hallmarks of aging
 
@@ -18,16 +18,22 @@ The criteria for the categorization of a hallmark are:
 * Deregulated nutrient sensing
 * Telomere attrition
 * Stem cell exhaustion
-* Cellular senescence
+* **Cellular senescence**
 
 > Proposed Tenth Hallmark by Harries, 2022
-* Dysregulated RNA processing and metabolism
+* **Dysregulated RNA processing and metabolism**
 
 ## What are senescent cells?
 
 <img width="873" height="623" alt="Cópia de Explains Everything About The Celular Biology Of Ageing Hallmarks" src="https://github.com/user-attachments/assets/c61171c5-e259-47c1-992a-2a2576cc7cca" />
 
-Senescent cells arise when normal cells incur stress or damage, such as DNA damage or abnormal growth signals, leading to a stable cell cycle arrest. Unlike quiescent (temporarily inactive) cells, senescent cells cannot re-enter the cell cycle in response to growth signals. Senescence is a normal physiological process and plays roles in tumor suppression, wound healing, embryonic development, and tissue repair.
+> Senescent cell characteristics/consequences
+
+Senescent cells arise when normal cells incur stress or damage, such as DNA damage or abnormal growth signals, leading to a stable cell cycle arrest (they have stopped dividing but remain metabolically active). Unlike quiescent (temporarily inactive) cells, senescent cells cannot re-enter the cell cycle in response to growth signals. 
+
+Both somatic cells and stem cells can become senescent. While senescence is widely recognized as a fate for mature somatic cells that have reached their replicative limit (the finite division potential of somatic cells is known as the Hayflick limit, typically around 50–60 cell divisions for human cells) or experienced stress, stem cells in adult tissues are also subject to senescence, especially with aging or accumulated damage.
+
+Senescence is a normal physiological process and plays roles in tumor suppression, wound healing, embryonic development, and tissue repair.
 
 Biomarkers commonly associated with senescence include:
 * stable cell cycle arrest (usually via p53/p21 and p16INK4A pathways);
