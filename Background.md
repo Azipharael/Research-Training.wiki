@@ -1,4 +1,4 @@
-## What are hallmarks of aging?
+# What are hallmarks of aging?
 
 They are a series of basic health maintenance mechanisms that together describe the molecular, cellular and systemic effects that drive or results from the ageing process in multiple species. 
 
@@ -7,7 +7,7 @@ The criteria for the categorization of a hallmark are:
 2. Its experimental induction should result in accelerated ageing;
 3. Its experimental abrogation (lysis) should bring about improvement to aspects of the ageing phenotype.
 
-### These are the established hallmarks of aging
+## These are the established hallmarks of aging
 
 > As proposed by López-Otín et al., 2013
 * Genomic instability
@@ -23,7 +23,7 @@ The criteria for the categorization of a hallmark are:
 > Proposed Tenth Hallmark by Harries, 2022
 * **Dysregulated RNA processing and metabolism**
 
-## What are senescent cells?
+# What are senescent cells?
 
 <img width="873" height="623" alt="Cópia de Explains Everything About The Celular Biology Of Ageing Hallmarks" src="https://github.com/user-attachments/assets/c61171c5-e259-47c1-992a-2a2576cc7cca" />
 
@@ -60,7 +60,7 @@ While senescence prevents potentially cancerous cells from proliferating, accumu
 
 > These cells have been linked to lung fibrosis, osteoarthritis, neurodegeneration, etc.
 
-## How do the hallmarks of aging act and how are they connected to senescent cells?
+# How do the hallmarks of aging act and how are they connected to senescent cells?
 
 | Hallmark                              | Why it drives aging                                    | Why associated with senescent cells                       |
 |----------------------------------------|--------------------------------------------------------|-----------------------------------------------------------|
@@ -134,7 +134,7 @@ For example:
 
 * The intron retention mediated by reduced U2AF1 on the gene CPNE1 contributes specifically to the induction of senescence.
 
-## Senescent signatures
+# Senescent signatures
 
 Senescent signatures are characteristic sets of molecular and phenotypic markers—often including specific gene expression patterns, protein biomarkers, and secreted factors—that distinguish senescent cells from normal, proliferating, or quiescent cells. These signatures are used to identify, quantify, and study senescent cell populations both in vitro and in vivo.
 
