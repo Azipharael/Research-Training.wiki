@@ -31,6 +31,8 @@ The criteria for the categorization of a hallmark are:
 
 Senescent cells arise when normal cells incur stress or damage, such as DNA damage or abnormal growth signals, leading to a stable cell cycle arrest (they have stopped dividing but remain metabolically active). Unlike quiescent (temporarily inactive) cells, senescent cells cannot re-enter the cell cycle in response to growth signals. 
 
+![41580_2007_Article_BFnrm2233_Fig1_HTML](https://github.com/user-attachments/assets/57a2eedf-d246-45f3-b469-94956d3c941e)
+
 Both somatic cells and stem cells can become senescent. While senescence is widely recognized as a fate for mature somatic cells that have reached their replicative limit (the finite division potential of somatic cells is known as the Hayflick limit, typically around 50–60 cell divisions for human cells) or experienced stress, stem cells in adult tissues are also subject to senescence, especially with aging or accumulated damage.
 
 Senescence is a normal physiological process and plays roles in tumor suppression, wound healing, embryonic development, and tissue repair.
@@ -50,21 +52,47 @@ Biomarkers commonly associated with senescence include:
 
 SASP factors include cytokines, growth factors, and proteases, which can have both positive and negative effects on neighboring cells and the tissue microenvironment.
 
-
-
 While senescence prevents potentially cancerous cells from proliferating, accumulated senescent cells can promote aging, tissue degeneration, and chronic inflammatory diseases. Their selective removal has been demonstrated to result in improved lifespan and healspan in animal models.
 
 | Characteristic         | Senescent Cells                                                        |
 |-----------------------|------------------------------------------------------------------------|
-| Cell cycle status     | Permanently arrested (no division)[web:1][web:2]                       |
-| Metabolic activity    | Active, not dead[web:2][web:3]                                         |
-| Morphology            | Enlarged, flattened, vacuolated[web:1][web:2]                          |
-| Biomarkers            | p16INK4A, p53, SAHF, increased β-gal[web:1][web:2]                     |
-| Role in organism      | Tumor suppression, tissue repair, aging[web:1][web:3][web:4]           |
-| Secretory profile     | Pro-inflammatory SASP factors[web:1][web:2]                            |
-| Effect on tissues     | Can promote repair or cause inflammation[web:3][web:4]                 |
+| Cell cycle status     | Permanently arrested (no division)                      |
+| Metabolic activity    | Active, not dead                                      |
+| Morphology            | Enlarged, flattened, vacuolated                        |
+| Biomarkers            | p16INK4A, p53, SAHF, increased β-gal                   |
+| Role in organism      | Tumor suppression, tissue repair, aging         |
+| Secretory profile     | Pro-inflammatory SASP factors                            |
+| Effect on tissues     | Can promote repair or cause inflammation                 |
 
 > These cells have been linked to lung fibrosis, osteoarthritis, neurodegeneration, etc.
+
+### Detecting senescence in vivo is harder than in vitro due to:
+
+* Complex tissue environment: In vivo tissues contain heterogeneous cell populations with various states and interactions, unlike controlled in vitro cultures, making it difficult to specifically identify senescent cells among many cell types.
+
+* Marker variability and specificity: Classic senescence markers like p16, p21, and SA-β-galactosidase have low expression, overlap with other cell states, or lack specificity in tissue contexts, complicating detection in vivo.
+
+* Dynamic and transient senescence: Senescence is a dynamic and evolving state; capturing transient or early senescence events in vivo is difficult due to timing and spatial resolution limits.
+
+* Technical limitations: Methods such as immunostaining, fluorescence, or reporter mice face issues like low sensitivity, background noise, or limited accessibility to certain tissues.
+
+* Heterogeneity of senescent cells: Emerging evidence shows many senotypes with varied phenotypes, markers, and functions, requiring multifaceted detection approaches in vivo.
+
+* Sample accessibility: Some tissues are hard to access or isolate without perturbing the cells, impacting accurate senescence assessment.
+
+* Senescence is a double-edged sword: it plays essential protective and regenerative roles when transient but becomes detrimental when senescent cells persist or accumulate chronically in tissues.
+
+Recent advances with gene-edited reporter mice, sophisticated probes, single-cell transcriptomics, and integrative biomarker panels are improving in vivo senescence detection, enabling more accurate and dynamic assessment over time.
+
+| Aspect                  | Good Senescence                                                                                      | Bad Senescence                                                                                               |
+|-------------------------|----------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------|
+| Tumor suppression       | Halts cell division in damaged or pre-cancerous cells to prevent tumorigenesis                     | Persistent senescent cells can promote tumor progression through SASP                                        |
+| Wound healing           | Transiently appears during injury to promote tissue repair and regeneration                         | Chronic senescence impairs tissue function and regeneration                                                 |
+| Embryonic development   | Shapes organ formation and tissue patterning via controlled cell cycle arrest                      | Not typically associated with negative effects                                                             |
+| Fibrosis resolution     | Aids in remodeling and clearing scar tissue                                                       | Persistent senescent cells contribute to fibrosis and chronic inflammation                                  |
+| Inflammation            | Controlled SASP helps in immune cell recruitment and repair                                        | Persistent SASP causes chronic inflammation and "inflammaging"                                             |
+| Tissue function         | Supports remodeling and regeneration                                                               | Accumulation reduces functional cell pool and impairs tissue maintenance                                   |
+| Spread of senescence    | Not typical                                                                                         | SASP can induce senescence in neighboring healthy cells, amplifying tissue damage                           |
 
 # How do the hallmarks of aging act and how are they connected to senescent cells?
 
@@ -180,3 +208,10 @@ There are also different senotypes based with more emphasis on gene expression a
 
 * Type-B senescence: Enriched for innate immune response pathways like NOD-like receptor signaling but less proinflammatory compared to type-A.
 
+# Senolytics
+
+Senolytics are a class of drugs or compounds that selectively target and eliminate senescent cells.
+
+These drugs work by targeting the anti-apoptotic pathways that help senescent cells resist death, thereby inducing their elimination. 
+
+![fcell-07-00367-g001](https://github.com/user-attachments/assets/26b0ff9d-f554-4493-a986-2765142bced6)
