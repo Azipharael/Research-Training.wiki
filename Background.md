@@ -134,9 +134,24 @@ For example:
 
 * The intron retention mediated by reduced U2AF1 on the gene CPNE1 contributes specifically to the induction of senescence.
 
+## Senescent signatures
 
-END (FOR QUESTIONS): Whether dynamic changes of intron retention play a causal role to senescence and which RNA-binding proteins regulate global intron retention and senescence remain elusive.
+Senescent signatures are characteristic sets of molecular and phenotypic markers—often including specific gene expression patterns, protein biomarkers, and secreted factors—that distinguish senescent cells from normal, proliferating, or quiescent cells. These signatures are used to identify, quantify, and study senescent cell populations both in vitro and in vivo.
 
+There are several senescent signatures like:
 
+* **SenMayo**: A comprehensive gene set of 125 genes, primarily composed of SASP factors, transmembrane and intracellular proteins. It reliably identifies senescent cells across tissues and species and outperforms existing senescence/SASP gene panels. Key genes include inflammatory cytokines (IL1A, CXCL8), proteases (MMP2), and regulators like IGF1. SenMayo can characterize senescent cells at the single-cell level and track their clearance.
+
+* **CellAge**: A curated database and gene set of genes driving or associated with cellular senescence used to identify senescence-related pathways and genetic programs in cells.
+
+* **Hernandez-Segura et al. signatures**: Transcriptomic profiles defining distinct senescence states depending on senescence inducers and cell types, highlighting heterogeneity in senescent cell gene expression.
+
+* **Friedman signature**: Transcriptomic markers derived from stress-induced senescence models, emphasizing stress response genes and cell cycle inhibitors linked to growth arrest.
+
+* **Fibroblast-induced stress signatures**: Gene patterns from fibroblasts exposed to oxidative or replicative stress, showing upregulation of p16^INK4a^, p21, SASP factors, and alterations in chromatin remodeling genes characteristic of senescence.
+
+These signatures are used in combination or separately to detect, quantify, and study senescent cells' biology and their role in aging and disease. 
+
+SenMayo is notable for its robust performance across tissues and species in identifying senescence in various contexts, but it can be described as "noisy" because it reflects the complex, heterogeneous, and context-dependent biology of senescence rather than a narrowly defined set of consistent markers.
 
 
