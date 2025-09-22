@@ -25,7 +25,25 @@ This method is more expensive, labor-intensive, and produces more complex data r
 
 ## 10x Genomics:
 
-10x Genomics is a leading single-cell sequencing technology company. Their platform, especially the Chromium system, uses advanced microfluidic and droplet-based methods to capture and barcode thousands to tens of thousands of individual cells for high-throughput single-cell RNA sequencing (scRNA-seq).
+10x Genomics is a leading **single-cell sequencing** technology company. Their platform, especially the Chromium system, uses advanced microfluidic and droplet-based methods to capture and barcode thousands to tens of thousands of individual cells for high-throughput single-cell RNA sequencing (scRNA-seq).
+
+When using 10x Genomics single-cell RNA sequencing technology (which typically captures the 3' end of polyadenylated mRNAs), detecting the gene p16 (CDKN2A), for example, specifically in single cells is challenging. 
+
+This is because the reads obtained are short and biased toward the 3' end of the mRNA, making it difficult to distinguish if the detected p16 transcript is from mature, fully processed mRNA (indicative of protein-coding, functional transcript) or from unspliced, nascent RNA (pre-mRNA) still in the nucleus.
+
+Using **single-nucleus RNA sequencing** (snRNA-seq), where RNA is isolated primarily from the nucleus, can help better understand the differences between processed and unprocessed transcripts because it includes both mature mRNA and pre-mRNA. However, this approach sacrifices total RNA content captured, resulting in fewer reads per cell and potentially missing other transcripts primarily located in the cytoplasm.
+
+| Feature                  | Single-Cell RNA Sequencing (scRNA-seq)               | Single-Nucleus RNA Sequencing (snRNA-seq)          |
+|--------------------------|------------------------------------------------------|----------------------------------------------------|
+| Source of RNA            | Mainly cytoplasmic RNA (mature, fully spliced mRNAs) | Mainly nuclear RNA (includes unspliced pre-mRNAs)  |
+| Gene detection           | Higher number of genes detected per cell             | Generally fewer genes detected per nucleus          |
+| Tissue compatibility     | Fresh tissues, requires viable cell dissociation     | Suitable for frozen/archived tissues, hard-to-dissociate samples |
+| Sensitivity              | Higher sensitivity to cytoplasmic transcripts         | Higher proportion of intronic reads, captures nascent transcription |
+| Sample preparation       | Requires cell dissociation, can induce stress artifacts | Isolates nuclei, reducing dissociation bias       |
+| Cell types detected      | May under-represent fragile or difficult cells (e.g., neurons) | Better recovery of difficult cell types             |
+| Applications             | Studies requiring high cellular resolution and gene detection | Studies on archived/frozen samples, challenging tissues |
+| Limitations              | Dissociation stress, cell viability issues            | Less RNA content, sparse data, fewer transcripts    |
+
 
 ## Illumina:
 
@@ -60,3 +78,22 @@ Is a plate-based method that captures full-length transcripts from individual ce
 
 In addition Smart-seq3 is being developed, which is an improved version of the Smart-seq2 single-cell RNA sequencing protocol that offers higher sensitivity, better transcript coverage, and the addition of unique molecular identifiers (UMIs) for more accurate quantification of RNA molecules.
 
+# Techniques to investigate scRNA-seq:
+
+* Trajectory Analysis: transforms static single-cell data into a dynamic, temporal model of cellular processes, offering deep insight into biological complexity and transition mechanisms.
+
+* Clustering and Cell Type Identification: Groups cells with similar gene expression profiles to define cell types or states, providing a baseline for understanding cellular composition and heterogeneity.
+
+* Differential Expression Analysis: Identifies genes that differ between clusters, conditions, or time points, helping understand molecular drivers of biological processes.
+
+* RNA Velocity: Estimates the future transcriptional state of a cell by distinguishing unspliced pre-mRNA from spliced mRNA, revealing directionality in dynamic processes like differentiation.
+
+* Pseudotime Ordering: Similar to trajectory analysis, it orders cells along a continuum based on gene expression to model temporal progression without explicit branching.
+
+* Gene Regulatory Network Inference: Reconstructs transcription factor-target gene interactions from single-cell data to identify regulatory circuitry underlying cell states.
+
+* Cell-Cell Communication Analysis: Uses ligand-receptor expression patterns to infer interactions between cell types, revealing signaling pathways and microenvironment influences.
+
+* Batch Correction and Data Integration: Removes technical variation across experiments or integrates multiple omics layers, enabling more robust conclusions about biological processes.
+
+* Spatial Transcriptomics Integration: Combines scRNA-seq with spatial data to map cell types and states back to tissue context.
