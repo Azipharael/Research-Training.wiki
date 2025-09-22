@@ -1,7 +1,7 @@
 # This is the literature that i have read:
 
 ### Dysregulated RNA processing and metabolism: a new hallmark of ageing and provocation for cellular senescence: Lorna W. Harries
-[The FEBS Journal - 2022 - Harries - Dysregulated RNA processing and metabolism  a new hallmark of ageing and provocation.pdf](https://github.com/user-attachments/files/22461793/The.FEBS.Journal.-.2022.-.Harries.-.Dysregulated.RNA.processing.and.metabolism.a.new.hallmark.of.ageing.and.provocation.pdf)
+* [The FEBS Journal - 2022 - Harries - Dysregulated RNA processing and metabolism  a new hallmark of ageing and provocation.pdf](https://github.com/user-attachments/files/22461793/The.FEBS.Journal.-.2022.-.Harries.-.Dysregulated.RNA.processing.and.metabolism.a.new.hallmark.of.ageing.and.provocation.pdf)
 
 ### Aging hallmarks exhibit organ-specific temporal signatures: Nicholas Schaum
 * [nihms-1592414.pdf](https://github.com/user-attachments/files/22461801/nihms-1592414.pdf)
@@ -16,10 +16,10 @@
 * [Aging Cell - 2024 - Deschênes - A defective splicing machinery promotes senescence through MDM4 alternative splicing.pdf](https://github.com/user-attachments/files/22461829/Aging.Cell.-.2024.-.Deschenes.-.A.defective.splicing.machinery.promotes.senescence.through.MDM4.alternative.splicing.pdf)
 
 ### Prevalent intron retention fine-tunes gene expression and contributes to cellular senescence: Jun Yao
-[Aging Cell - 2020 - Yao - Prevalent intron retention fine‐tunes gene expression and contributes to cellular senescence.pdf](https://github.com/user-attachments/files/22461838/Aging.Cell.-.2020.-.Yao.-.Prevalent.intron.retention.fine.tunes.gene.expression.and.contributes.to.cellular.senescence.pdf)
+* [Aging Cell - 2020 - Yao - Prevalent intron retention fine‐tunes gene expression and contributes to cellular senescence.pdf](https://github.com/user-attachments/files/22461838/Aging.Cell.-.2020.-.Yao.-.Prevalent.intron.retention.fine.tunes.gene.expression.and.contributes.to.cellular.senescence.pdf)
 
 ### Deterioration of the human transcriptome with age due to increasing intron retention and spurious splicing: Marco Mariotti
-[2022 Biorxiv - Deterioration of the human transcriptome with age due to increasing intron retention and spurious splicing.pdf](https://github.com/user-attachments/files/22461840/2022.Biorxiv.-.Deterioration.of.the.human.transcriptome.with.age.due.to.increasing.intron.retention.and.spurious.splicing.pdf)
+* [2022 Biorxiv - Deterioration of the human transcriptome with age due to increasing intron retention and spurious splicing.pdf](https://github.com/user-attachments/files/22461840/2022.Biorxiv.-.Deterioration.of.the.human.transcriptome.with.age.due.to.increasing.intron.retention.and.spurious.splicing.pdf)
 
 # These are the discussed hallmarks of aging
 
