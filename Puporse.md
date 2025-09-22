@@ -1,0 +1,3 @@
+**We want to see if can improve the availability and reliability of genetic signatures that can identify senescent cells by checking rna expression levels and rna fidelity, without actually inducing stress.**
+
+The reclassification of what defines senescent cells has been crucial for advancing understanding of their biological processes and relevance. Traditionally, senescence was viewed as a homogeneous cell fate characterized by permanent cell cycle arrest and a few canonical markers. However, recent advances, particularly at the single-cell transcriptomic level, reveal that senescence is a highly heterogeneous and dynamic state comprising diverse "senotypes" or subtypes with distinct molecular features and behaviors.
