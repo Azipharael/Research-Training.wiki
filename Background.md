@@ -66,6 +66,34 @@ While senescence prevents potentially cancerous cells from proliferating, accumu
 
 > These cells have been linked to lung fibrosis, osteoarthritis, neurodegeneration, etc.
 
+## Primary and Secondary Senescence
+
+* Primary senescence: Refers to cells entering senescence due to direct intrinsic stress or damage such as DNA damage, oncogene activation, telomere shortening, or other cell-autonomous insults.
+
+* Secondary senescence: Occurs when primary senescent cells influence neighboring cells to enter senescence through paracrine signaling mechanisms such as the senescence-associated secretory phenotype (SASP).
+
+### Macrophages
+
+Macrophages play a critical role in clearing senescent cells by recognizing and engulfing them, helping maintain tissue homeostasis and preventing excessive accumulation of senescent cells which contribute to aging and disease.
+
+With aging, macrophage functions such as phagocytosis, autophagy, and circadian rhythm regulation decline, leading to impaired clearance of senescent cells and contributing to chronic inflammation and tissue dysfunction.
+
+Senescent cells release senescence-associated secretory phenotype (SASP) factors that modulate macrophage behavior, inducing inflammation and sometimes prompting macrophages to enter a senescent or dysfunctional state, perpetuating pathological conditions.
+
+Senescent cells can induce macrophages to undergo mesenchymal transition (MMT), a process promoting fibrosis, while senescent macrophages can aggravate tissue fibrosis and inflammation.
+
+### Fibroblasts
+
+Senescent fibroblasts secrete increased matrix metalloproteinases (MMPs) leading to extracellular matrix (ECM) degradation and decreased collagen production, impairing tissue repair and homeostasis.
+
+These changes contribute to reduced skin elasticity, impaired wound healing, and aging-related tissue dysfunction.
+
+* Fibrosis is driven by activated fibroblasts (myofibroblasts) depositing excessive ECM as a wound-healing response; persistent or abnormal fibroblast senescence can exacerbate fibrosis leading it to be pathogenic.
+
+The SASP of senescent fibroblasts and macrophages includes pro-inflammatory and pro-fibrotic factors that promote chronic inflammation and fibrosis development.
+
+Senescent cells accumulate in fibrotic tissues such as the lung, liver, and heart, and their presence correlates with disease severity and ECM disorganization.
+
 ### Detecting senescence in vivo is harder than in vitro due to:
 
 * Complex tissue environment: In vivo tissues contain heterogeneous cell populations with various states and interactions, unlike controlled in vitro cultures, making it difficult to specifically identify senescent cells among many cell types.
@@ -217,6 +245,8 @@ There are also different senotypes based with more emphasis on gene expression a
 * Type-A senescence: Highly proinflammatory, enriched in immune cell chemotaxis, cytokine, and TNF signaling pathways (typical SASP features).
 
 * Type-B senescence: Enriched for innate immune response pathways like NOD-like receptor signaling but less proinflammatory compared to type-A.
+
+> The terms are used more in frameworks that analyze mechanistic or temporal differences in senescence induction rather than a strict biological classification. This nomenclature is less standardized.
 
 # Senolytics
 
