@@ -128,3 +128,23 @@ Also, in advancement of the field:
 | SVM, Random Forest, Decision Tree, RSIMCA | Machine learning classifiers trained on bulk RNA-seq data to distinguish senescent vs control samples | SVM showed >99% accuracy with feature selection using mRMR and IFS                 | High accuracy with as few as ~20 genes; validated against gene sets like CellAge and SenMayo       |
 | SenePy             | Cell-type-specific scoring platform for senescence using weighted single-cell transcriptomic signatures | Weighted gene signatures and scoring based on signature enrichment                 | Mouse and human reference signatures; captures cell-type specificity of senescence                |
 | DeepScence          | Deep neural network for detecting senescent cells in single-cell and spatial transcriptomics data | Deep learning on transcriptomic profiles                                        | Detects senescent cells in spatial and single-cell RNA-seq data; leverages neural networks for accuracy   |
+
+# Multiomics
+
+Multimodal omics / Multiomics refers to the integrated analysis of multiple types of "omics" data—such as genomics, epigenomics, transcriptomics, proteomics, metabolomics, and more—collected from the same biological samples, often at single-cell resolution.
+
+<img width="1009" height="697" alt="Screenshot 2025-09-23 130040" src="https://github.com/user-attachments/assets/3063b0ee-1c19-4516-871d-2d2e27ebb869" />
+
+* Spatial multiomics
+
+Refers to technologies that combine the spatially resolved measurement of multiple molecular layers—such as DNA, RNA, proteins, metabolites—within intact tissues, preserving the cellular position and tissue architecture.
+
+* Mass Spectrometry Imaging for Spatial Metabolomics and Proteomics: A technique that maps the spatial distribution of metabolites and proteins in tissue sections without labels, using laser or ion beams to desorb and analyze molecules for imaging their location and abundance.
+
+* Multiplexed Imaging and Immunofluorescence: Methods that use multiple fluorescently tagged antibodies to simultaneously detect and visualize many proteins within tissue or cells, allowing detailed spatial protein profiling.
+
+* Epigenomic Spatial Technologies: Techniques that map chromatin accessibility, histone modifications, or DNA methylation with spatial resolution in tissues, revealing epigenetic regulation in native cellular environments.
+
+* Microfluidics and Barcoding: Technologies employing tiny fluid channels and molecular barcodes to isolate and tag individual cells or tissue regions for spatial multi-omics profiling.
+
+* Computational and Informatics Platforms: Advanced software and algorithms designed to integrate, analyze, and visualize complex spatial multi-omics datasets, enabling biological insight from high-dimensional, spatially resolved data.
