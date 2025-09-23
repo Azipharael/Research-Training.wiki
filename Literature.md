@@ -1,7 +1,13 @@
 # This is the literature that i have read:
 
+### Advancing biological understanding of cellular senescence with computational multiomics: Sheng Li
+* [asdasfas.pdf](https://github.com/user-attachments/files/22491502/asdasfas.pdf)
+
+### A transcriptome-based human universal senescence index (hUSI) robustly predicts cellular senescence under various conditions: Jing Wang
+* [very interesting robust machine learning model to predict SC.pdf](https://github.com/user-attachments/files/22491480/very.interesting.robust.machine.learning.model.to.predict.SC.pdf)
+
 ### An overview of contemporary theories of ageing: João Pedro de Magalhães
-[important discussion of aging theories.pdf](https://github.com/user-attachments/files/22469005/important.discussion.of.aging.theories.pdf)
+* [important discussion of aging theories.pdf](https://github.com/user-attachments/files/22469005/important.discussion.of.aging.theories.pdf)
 
 ### Dysregulated RNA processing and metabolism: a new hallmark of ageing and provocation for cellular senescence: Lorna W. Harries
 * [The FEBS Journal - 2022 - Harries - Dysregulated RNA processing and metabolism  a new hallmark of ageing and provocation.pdf](https://github.com/user-attachments/files/22461793/The.FEBS.Journal.-.2022.-.Harries.-.Dysregulated.RNA.processing.and.metabolism.a.new.hallmark.of.ageing.and.provocation.pdf)
