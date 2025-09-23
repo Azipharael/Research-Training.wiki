@@ -97,3 +97,34 @@ In addition Smart-seq3 is being developed, which is an improved version of the S
 * Batch Correction and Data Integration: Removes technical variation across experiments or integrates multiple omics layers, enabling more robust conclusions about biological processes.
 
 * Spatial Transcriptomics Integration: Combines scRNA-seq with spatial data to map cell types and states back to tissue context.
+
+# To predict senescent cells
+
+## hUSI
+
+The hUSI model (human Universal Senescence Index) is a transcriptome-based computational tool designed to robustly predict and quantify senescent cells across diverse biological conditions and cell types.
+
+* hUSI is highly accurate in distinguishing senescent states, even in the presence of batch effects, sparse data or outliers due to its use of the OCLR model.
+> The OCLR model, or "One-Class Logistic Regression," is a machine learning algorithm especially suited for tasks where only positive (target class) examples are robustly defined. The OCLR model is trained using transcriptomic data from high-confidence senescent cells (the single, "positive" class).
+
+<img width="874" height="685" alt="Screenshot 2025-09-23 104607" src="https://github.com/user-attachments/assets/9ffe6178-a9e1-42f4-93bf-1ea4e2e5a940" />
+
+Multiple bulk and single-cell gene expression datasets derived from in vitro or in vivo sources were used for the systematic benchmarking of hUSI. They included 31 methods categorized into four types: 13 classical gene markers for senescent cells (referred to as SenMarker), eight widely used senescence-associated gene sets (referred to as SenSet), four senescence scoring methods based on empirical senescence markers and traditional calculation approaches (referred to as TraditionScore) and six senescence scoring methods developed through various machine learning models (referred to as MachineScore).
+
+These comparison analyses confirmed the superior performance of hUSI across cell types, senescence types and sequencing platforms, with a positive correlation to age in in vivo samples further validating its applicability.
+
+<img width="1136" height="587" alt="Screenshot 2025-09-23 101924" src="https://github.com/user-attachments/assets/1a202dab-54e0-4d22-b43b-75525d2e2f7a" />
+
+Also, in advancement of the field:
+
+* Using Perturb-seq technology, hUSI enabled high-throughput identification of potential senescence regulators, which were experimentally validated. Beyond this, hUSI revealed distinct roles of senescence in disease: in COVID-19, it highlighted the detrimental impact of senescence-driven inflammation and tissue damage.
+> Perturb-seq is a cutting-edge technology that combines CRISPR-based genetic perturbations with single-cell RNA sequencing (scRNA-seq) to study the effects of gene knockouts or knockdowns at the resolution of individual cells.
+
+**But there are other tools:**
+
+| Model Name           | Description                                                                                         | Approach/Algorithm                          | Key Features                                                                                             |
+|---------------------|-------------------------------------------------------------------------------------------------|--------------------------------------------|----------------------------------------------------------------------------------------------------------|
+| hUSI                | Human Universal Senescence Index for robust transcriptome-based senescence prediction            | OCLR (One-Class Logistic Regression)       | Quantitative scoring of senescence across diverse cell types and conditions                     |
+| SVM, Random Forest, Decision Tree, RSIMCA | Machine learning classifiers trained on bulk RNA-seq data to distinguish senescent vs control samples | SVM showed >99% accuracy with feature selection using mRMR and IFS                 | High accuracy with as few as ~20 genes; validated against gene sets like CellAge and SenMayo       |
+| SenePy             | Cell-type-specific scoring platform for senescence using weighted single-cell transcriptomic signatures | Weighted gene signatures and scoring based on signature enrichment                 | Mouse and human reference signatures; captures cell-type specificity of senescence                |
+| DeepScence          | Deep neural network for detecting senescent cells in single-cell and spatial transcriptomics data | Deep learning on transcriptomic profiles                                        | Detects senescent cells in spatial and single-cell RNA-seq data; leverages neural networks for accuracy   |
