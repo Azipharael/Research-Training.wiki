@@ -135,6 +135,7 @@ Multimodal omics / Multiomics refers to the integrated analysis of multiple type
 
 <img width="1009" height="697" alt="Screenshot 2025-09-23 130040" src="https://github.com/user-attachments/assets/3063b0ee-1c19-4516-871d-2d2e27ebb869" />
 
+
 * Spatial multiomics
 
 Refers to technologies that combine the spatially resolved measurement of multiple molecular layers—such as DNA, RNA, proteins, metabolites—within intact tissues, preserving the cellular position and tissue architecture.
