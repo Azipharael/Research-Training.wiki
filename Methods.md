@@ -129,6 +129,24 @@ Also, in advancement of the field:
 | SenePy             | Cell-type-specific scoring platform for senescence using weighted single-cell transcriptomic signatures | Weighted gene signatures and scoring based on signature enrichment                 | Mouse and human reference signatures; captures cell-type specificity of senescence                |
 | DeepScence          | Deep neural network for detecting senescent cells in single-cell and spatial transcriptomics data | Deep learning on transcriptomic profiles                                        | Detects senescent cells in spatial and single-cell RNA-seq data; leverages neural networks for accuracy   |
 
+## SenPred
+
+SenPred is a machine-learning pipeline developed to identify cellular senescence specifically in fibroblasts using single-cell RNA sequencing (scRNA-seq) data. It achieves high accuracy (>99% true positives) in detecting senescent cells by analyzing their transcriptomic profiles from both 2D and 3D cultured fibroblasts. 
+
+| Feature                      | SenPred                                             | hUSI                                                  |
+|------------------------------|----------------------------------------------------|-------------------------------------------------------|
+| Approach                     | Machine learning pipeline for fibroblast senescence | Transcriptome-based universal senescence index        |
+| Data Used                   | Single-cell RNA-seq of fibroblasts grown in 2D/3D | Bulk and single-cell RNA-seq across diverse cell types|
+| Target Cells                | Fibroblasts specifically                          | Diverse cell types and senescence types                |
+| Accuracy                   | >99% true positives in detecting fibroblast senescence | High accuracy across multiple datasets (AUC=1.0)       |
+| In vivo Validation          | Effective in detecting senescent human dermal fibroblasts in vivo (skin) | Predicts senescence state in in vivo samples, correlates with aging |
+| Generalizability           | Currently context-specific (not generalized to all cell types) | Generalizable across cell types, senescence types, and sequencing platforms |
+| Model Details               | Trained on deeply senescent fibroblasts 3D scRNA-seq | OCLR machine learning algorithm using comprehensive senescence transcriptomes |
+| Application                 | Detects senescent fibroblast burden in human skin, age-related morbidities research | Characterizes senescence in aging, disease, and clinical settings |
+| Limitations                 | Limited to fibroblasts, requires further dataset expansion | May need careful evaluation of negative samples, based on positive-only training |
+| Code Availability           | Publicly available on GitHub                        | Publicly available on GitHub                                   |
+
+
 # Multiomics
 
 Multimodal omics / Multiomics refers to the integrated analysis of multiple types of "omics" data—such as genomics, epigenomics, transcriptomics, proteomics, metabolomics, and more—collected from the same biological samples, often at single-cell resolution.
