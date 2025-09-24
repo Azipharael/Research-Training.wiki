@@ -22,7 +22,7 @@ https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE226225
 
 sennet
 
-https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10188353/
+https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10188353/ GSE226225
 
 https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10651581/
 
