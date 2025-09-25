@@ -26,4 +26,6 @@ https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10188353/ GSE226225
 
 https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10651581/
 
+8. Writing the Research Training Report
+9. Reading more papers
 
