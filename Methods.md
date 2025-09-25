@@ -133,18 +133,21 @@ Also, in advancement of the field:
 
 SenPred is a machine-learning pipeline developed to identify cellular senescence specifically in fibroblasts using single-cell RNA sequencing (scRNA-seq) data. It achieves high accuracy (>99% true positives) in detecting senescent cells by analyzing their transcriptomic profiles from both 2D and 3D cultured fibroblasts. 
 
-| Feature                      | SenPred                                             | hUSI                                                  |
-|------------------------------|----------------------------------------------------|-------------------------------------------------------|
-| Approach                     | Machine learning pipeline for fibroblast senescence | Transcriptome-based universal senescence index        |
-| Data Used                   | Single-cell RNA-seq of fibroblasts grown in 2D/3D | Bulk and single-cell RNA-seq across diverse cell types|
-| Target Cells                | Fibroblasts specifically                          | Diverse cell types and senescence types                |
-| Accuracy                   | >99% true positives in detecting fibroblast senescence | High accuracy across multiple datasets (AUC=1.0)       |
-| In vivo Validation          | Effective in detecting senescent human dermal fibroblasts in vivo (skin) | Predicts senescence state in in vivo samples, correlates with aging |
-| Generalizability           | Currently context-specific (not generalized to all cell types) | Generalizable across cell types, senescence types, and sequencing platforms |
-| Model Details               | Trained on deeply senescent fibroblasts 3D scRNA-seq | OCLR machine learning algorithm using comprehensive senescence transcriptomes |
-| Application                 | Detects senescent fibroblast burden in human skin, age-related morbidities research | Characterizes senescence in aging, disease, and clinical settings |
-| Limitations                 | Limited to fibroblasts, requires further dataset expansion | May need careful evaluation of negative samples, based on positive-only training |
-| Code Availability           | Publicly available on GitHub                        | Publicly available on GitHub                                   |
+## Transfer Learning Analyses
+
+Utilize pre-trained gene expression signatures (i.e. SenMayo) or models derived from large, curated datasets to score new scRNAseq datasets for senescence-related expression patterns.
+
+Can leverage subtle coordinated expression changes across hundreds of genes to robustly identify conserved biological processes and SnC populations, even in data with dropout issues, and across tissues and species.
+
+| Feature                        | hUSI                                                       | SenPred                                                  | Transfer Learning Analyses                                |
+|-------------------------------|------------------------------------------------------------|---------------------------------------------------------|----------------------------------------------------------|
+| Basis                         | OCLR machine learning model using comprehensive senescence transcriptome from bulk and single-cell RNA-seq of multiple cell types and senescence triggers | Supervised ML trained on fibroblast senescence scRNA-seq from 2D/3D cultures, focused on fibroblast senescence classification | Uses pre-trained models or signatures from large datasets to identify senescence patterns in new scRNA-seq data, robust to dropout|
+| Applicability                 | Broadly applicable across diverse cell types, senescence types, and sequencing platforms | Context specific, optimized for dermal fibroblasts in 3D culture, limited generalizability outside fibroblasts | Generalizable across tissues and species due to use of broad gene signatures or models          |
+| Handles Dropout and Noise     | Robust against data sparsity, batch effects, and outliers | Effective classification despite dropout via ML pattern recognition in specific contexts | Designed to overcome dropout by leveraging subtle coordinated gene expression changes across many genes  |
+| Senescent Cell Resolution     | Quantitative scoring (continuous) of senescence state, distinguishes heterogeneous senescent subtypes| Binary classification of fibroblast senescent vs non-senescent cells with very high accuracy (>99%)| Scores and identifies senescent cells using continuous or discrete models, capturing subtle expression changes|
+| Biological Insight            | Reveals pathway enrichment, interaction networks, and senescence heterogeneity| Can identify in vivo fibroblast senescence burden, useful for specific tissue studies | Enables discovery of conserved and context-dependent senescence signatures, supports cross-dataset comparisons |
+| Model Extensibility           | Easily extended by retraining with new datasets, supports different senescence triggers | Potential for retraining with other cell types but currently limited | Flexible application to newly emerging datasets and cell types via transfer or fine-tuning         |
+| Resource/Code Accessibility   | Available with extensive documentation              | Code available on GitHub: https://github.com/bethk-h/SenPred_HDF | Methods typically integrated into broader bioinformatics pipelines or custom implementations     |
 
 
 # Multiomics
