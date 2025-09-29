@@ -37,7 +37,7 @@ Both somatic cells and stem cells can become senescent. While senescence is wide
 
 Senescence is a normal physiological process and plays roles in tumor suppression, wound healing, embryonic development, and tissue repair.
 
-Biomarkers commonly associated with senescence include:
+## Biomarkers commonly associated with senescence include:
 * stable cell cycle arrest (usually via p53/p21 and p16INK4A pathways);
 > p16 mRNA levels can also be unstable or low, and vary dynamically depending on cell type. 
 * altered gene expression;
