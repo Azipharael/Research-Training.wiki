@@ -10,6 +10,8 @@ Bulk: depends on availability for certain tissues/timepoints — useful for vali
 
 Use both: identify senescent populations with droplet (large N), then dig into fidelity with Smart-seq2 FACS data where available.
 
+_avaliar o coverage entre as duas tecnicas_
+
 B — UPPMAX practical options (download vs stream)
 
 Recommended: download only the tissues/timepoints you need into /proj/uppmax2025-3-3/nobackup/TabulaMurisSenis_subset/.
@@ -24,4 +26,12 @@ For droplet per tissue: estimate tens to a few hundred GB. For FACS/Smart-seq: s
 
 For heavy jobs (alignment/quantification) use core or node partitions depending on memory/threads required.
 
+--------------
 
+selecionar um orgao
+
+selectionar uma tecnica
+
+correr pipelinne tradicional - scanpy
+
+https://scanpy.readthedocs.io/en/stable/
