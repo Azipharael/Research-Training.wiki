@@ -66,6 +66,8 @@ While senescence prevents potentially cancerous cells from proliferating, accumu
 
 > These cells have been linked to lung fibrosis, osteoarthritis, neurodegeneration, etc.
 
+### 
+
 ## Primary and Secondary Senescence
 
 * Primary senescence: Refers to cells entering senescence due to direct intrinsic stress or damage such as DNA damage, oncogene activation, telomere shortening, or other cell-autonomous insults.
