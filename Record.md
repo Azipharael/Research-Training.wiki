@@ -8,3 +8,4 @@
 8. Writing the Research Training Report
 9. Reading more papers
 10. Finding out how to start processing the data
+11. Starting with liver smartseq2 data, up until the clustering of gene count data by cell type. 
