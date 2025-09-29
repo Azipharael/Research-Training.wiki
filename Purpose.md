@@ -2,4 +2,4 @@
 
 The reclassification of what defines senescent cells has been crucial for advancing understanding of their biological processes and relevance. Traditionally, senescence was viewed as a homogeneous cell fate characterized by permanent cell cycle arrest and a few canonical markers. However, recent advances, particularly at the single-cell transcriptomic level, reveal that senescence is a highly heterogeneous and dynamic state comprising diverse "senotypes" or subtypes with distinct molecular features and behaviors.
 
-We aim to supplment the the lack of longitudinal studies to capture temporal changes caused by senescence, through the analysis of the fidelity of RNA machinery, like splice factors and intron retention. _Se conseguimos verificar a informação ao nivel de single cell, to make it relevant to senescence._
+We aim to supplement the lack of longitudinal studies to capture temporal changes caused by senescence, through the analysis of the fidelity of RNA machinery, like splice factors and intron retention, as verified at the single-cell level to resolve the heterogeneity and distinct senescence trajectories within complex cell populations.
