@@ -28,10 +28,36 @@ For heavy jobs (alignment/quantification) use core or node partitions depending 
 
 --------------
 
-selecionar um orgao
+selecionar um orgao - liver
 
-selectionar uma tecnica
+selectionar uma tecnica - smartseq2
 
 correr pipelinne tradicional - scanpy
 
 https://scanpy.readthedocs.io/en/stable/
+
+1. Preprocessing: Step 1 in Code
+
+Output: 
+
+This is where adjacency matrices should go now.
+  return AnnData(
+sample
+Liver    1679
+Name: count, dtype: int64
+AnnData object with n_obs × n_vars = 1679 × 22899
+    obs: 'FACS.selection', 'age', 'batch', 'cell', 'cell_ontology_class', 'cell_ontology_id', 'cellid', 'free_annotation', 'method', 'mouse.id', 'plate', 'sex', 'subtissue', 'tissue', 'well', 'n_genes', 'n_counts', 'louvain', 'cluster_names', 'sample'
+    var: 'n_cells', 'means', 'dispersions', 'dispersions_norm', 'highly_variable'
+    uns: 'louvain', 'neighbors', 'pca', 'rank_genes_groups'
+    obsm: 'X_pca', 'X_umap', 'X_tsne'
+    varm: 'PCs'
+    obsp: 'distances', 'connectivities'
+
+Cells=1679
+Genes=22899
+obs=columns added during generation and processing of the data
+uns/obsm/obsp=This means PCA, neighbor graph, clustering, and embeddings are already calculated.
+
+That’s why the AnnData object prints “This is where adjacency matrices should go now” — it’s showing the existing connectivity matrices and embeddings. Basically the .h5ad is partially preprocessed.
+
+
