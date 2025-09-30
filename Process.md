@@ -82,6 +82,8 @@ What this means: Again we see a main population of cells that have total gene co
 
 <img width="2316" height="1605" alt="Scatter plot with total counts vs number of genes per cell (coloring by batch)" src="https://github.com/user-attachments/assets/e9396c26-f572-44c3-b0e5-0f8c3ad1a93e" />
 
-Scatter plot graph shows the comparison between total gene counts per cell in the x-axis and number of unique gene counts per cell in teh y-axis.
+Scatter plot graph shows the comparison between total gene counts per cell in the x-axis and number of unique gene counts per cell in the y-axis. There is a higher concentration of cells across the comparison between the two axis around 2000-4000. There is also a subtle but noticeable difference between the two batches where the blue batch is more concentrated in low numbers and the orange batch is concentrated more in large numbers but, again, the difference is minimal. With another subset with mixed batches in numbers around 7000-8000.
+
+What this means: This graph corroborates the information given by the violin plots, with the identification of the subset that could be doublets or over-expressed cells. The subtle difference in the batches could be sufficient for a batch correction, and is caused by technical factors. These could determine a better sequencing and an overall better average of unique and total gene counts for the second batch in comparison with the first batch.
 
 3. 
