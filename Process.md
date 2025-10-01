@@ -67,6 +67,7 @@ Specific gene IDs like Mt and HB can't be used because my data uses Ensembl styl
 And since the data doesnt provide the gene IDs for mapping, the only option would be to use a lookup table. Since I am more interested in the clustering per cell type, i will skip specific gene counts.
 
 <img width="2538" height="1410" alt="Violin plots of Number of gene counts (left) and Total counts per cell (right)" src="https://github.com/user-attachments/assets/f137ff7a-19b3-4022-804b-0b2c961983a3" />
+> These are the violin plots for the full data
 
 Left graph: Number of unique gene counts per cell
 
@@ -80,10 +81,31 @@ Shows the sum of total reads across all genes in a given cell. The y-axis shows 
 
 What this means: Again we see a main population of cells that have total gene counts of around 2000 to 4000 representing our main high quality population, which is in line with data from smartseq2. This gradual increase could be either doublets or, again, very well sequenced cells that, because they have higher depth, more genes were detected and individualized. Then we have the subset of cells that have total gene counts around 8000 that can be doublets or over sequenced cells.
 
+<img width="4233" height="2073" alt="Violin plots for each batch side by side for each metric" src="https://github.com/user-attachments/assets/668061c4-8257-42be-bfc2-7315901bdaee" />
+> These are the violin plots for each metric divided by batch, which are side by side
+
+Shows the sum of total reads across all genes in a given cell. The y-axis shows the value of the gene count and the x-axis the cells. For the unique gene count number violin plot we have similar distributions for both batches. We have a very subtle higher average in the subset around 2000 unique genes in the orange batch in comparison with the blue graph. And again in the subset around the 7000-8000 mark. But again the distributions are very similar. For the total gene count per cell we haev very different distributions per batch. The blue batch shows a large and regular distribution from 2000 to 4000 genes, while the orange distribution shows a gradual increase in the width from 2000 until the max width around 5000 genes. Both distributions drop-off aorund 6000 genes, although the blue batch is more pronounced, and again increase around 7000-8000 genes, although the numerical increase is higher in the blue batch but the overall number is still higher in the orange graph.
+
+What this means: This means that there is a batch effect ocurring due to technical differences in the handling or sequencing of these cells. It is more noticeble in the total gene count per cell metric but we can extrapolate the same conclusions at a lower level of change in the unique gene count per cell metric. It is then recommended to do a batch correction to remove these dependencies to have better and more relevant clustering downstream.
+
 <img width="2316" height="1605" alt="Scatter plot with total counts vs number of genes per cell (coloring by batch)" src="https://github.com/user-attachments/assets/e9396c26-f572-44c3-b0e5-0f8c3ad1a93e" />
 
 Scatter plot graph shows the comparison between total gene counts per cell in the x-axis and number of unique gene counts per cell in the y-axis. There is a higher concentration of cells across the comparison between the two axis around 2000-4000. There is also a subtle but noticeable difference between the two batches where the blue batch is more concentrated in low numbers and the orange batch is concentrated more in large numbers but, again, the difference is minimal. With another subset with mixed batches in numbers around 7000-8000.
 
 What this means: This graph corroborates the information given by the violin plots, with the identification of the subset that could be doublets or over-expressed cells. The subtle difference in the batches could be sufficient for a batch correction, and is caused by technical factors. These could determine a better sequencing and an overall better average of unique and total gene counts for the second batch in comparison with the first batch.
 
-3. 
+3. Doublet Detection: Step 3 in Code
+
+The tutorial says: "We can remove doublets by either filtering out the cells called as doublets, or waiting until we’ve done a clustering pass and filtering out any clusters with high doublet scores."
+
+Since my batch effects were minor but relevant it is recommended to do a doublet detection and possible removal before batch correction since leaving them until after a first clustering pass may create clusters where doublets dominate. And since the amount of possible doublets is smaller than it would be if the differences observed in the QC plot comparisons there is more of missidentifying doublets, in comparison in that case to missidentifying real cells mixed in with the large amount of doublets.
+
+<img width="2889" height="2337" alt="Histogram of doublet predicted score for blue batch" src="https://github.com/user-attachments/assets/d456d963-f4d2-4f1e-b19f-a97d8e46119a" />
+
+<img width="2943" height="1944" alt="Histogram of doublet predicted score for orange batch" src="https://github.com/user-attachments/assets/1780f719-2a59-4960-a466-41dff86da049" />
+
+These are the histograms that show cells based on doublet predicted score per batch. The output of the actual number of boolean values is 4 predicted doublets in the first (blue batch) and 19 for the second (orange) batch. This is in line with the interpretations of the distributions of the violin and scatter plots that saw a higher overall average unique gene counts and total gene counts per cell in the second batch. Since these are small numbers of cells I will remove them from the dataset to improve clustering downstream.
+
+4. Normalization: Step 4 in Code
+
+
