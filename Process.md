@@ -54,8 +54,11 @@ AnnData object with n_obs × n_vars = 1679 × 22899
     obsp: 'distances', 'connectivities'
 
 Cells=1679
+
 Genes=22899
+
 obs=columns added during generation and processing of the data
+
 uns/obsm/obsp=This means PCA, neighbor graph, clustering, and embeddings are already calculated.
 
 That’s why the AnnData object prints “This is where adjacency matrices should go now” — it’s showing the existing connectivity matrices and embeddings. Basically the .h5ad is partially preprocessed.
@@ -107,5 +110,84 @@ Since my batch effects were minor but relevant it is recommended to do a doublet
 These are the histograms that show cells based on doublet predicted score per batch. The output of the actual number of boolean values is 4 predicted doublets in the first (blue batch) and 19 for the second (orange) batch. This is in line with the interpretations of the distributions of the violin and scatter plots that saw a higher overall average unique gene counts and total gene counts per cell in the second batch. Since these are small numbers of cells I will remove them from the dataset to improve clustering downstream.
 
 4. Normalization: Step 4 in Code
+
+Here I normalized the data based on the metric suggested by the ScanPy tutorial of median count depth with log1p transformation.
+
+After checking we can see this output:
+
+obs: shows all cell-level metadata including:
+
+batch → still available for coloring or batch correction
+
+doublet_score & predicted_doublet → doublet info retained
+
+QC metrics (n_genes, n_counts)
+
+layers: 'counts'
+✅ Raw counts are saved in adata.layers["counts"] for reference.
+
+uns: includes 'log1p' → log-transformed normalized data is stored here.
+
+5. Feature Selection: Step 5 in Code
+
+Here I want to reduce the dimensionality of the dataset and only include the most informative genes. To identify genes that exhibit high cell-to-cell variability, as these are more likely to be biologically significant and useful for distinguishing different cell types and states.
+
+The result of the output was the selection of 2000, as instructed by the tutorial, highly variable genes (HGV) and the remaining difference of non HGVs.
+
+<img width="1280" height="480" alt="Scatter plot of Highly Variable Genes (HGV) normalized and not normalized" src="https://github.com/user-attachments/assets/f61af329-1cab-4bb0-868b-8a93cb2f256c" />
+
+The left plot (NOT NORMALIZED) shows in the x-axis the average expression level of each gene across all cells and in the y-axis the variability of each gene's expression. Dispersion is a measure of how much the gene's expression varies from its mean value. Typically, genes with higher mean expression tend to have lower dispersion (less variability relative to their mean), which is the trend followed by the grey points ("other genes"). The genes identified as "highly variable genes" (HVGs), marked in black, are those that deviate significantly from this expected trend. They show a higher dispersion than other genes with a similar mean expression level. This indicates that their variability is not just a consequence of their expression level but is likely driven by underlying biological processes.
+
+The right plot (NORMALIZED), where the dispersion values have been standardized. This normalization process typically involves fitting a model to the mean-dispersion trend observed and then calculating a z-score or a residual (difference between the actual point and the model fitted point) for each gene.
+
+What this means: The "highly variable genes" (black dots) are now clearly identifiable as the points with high positive normalized dispersion scores. This plot confirms that the selection has successfully captured genes with variability that is statistically significant above the technical noise and the expected biological variance.
+
+6. Dimensionality Reduction: Step 6.1 in Code (before batch correction)
+
+Reduce the dimensionality of the data by running principal component analysis (PCA), which reveals the main axes of variation and denoises the data. I will use only the highly variable genes (HVGs) for PCA. 
+
+<img width="975" height="694" alt="Scree plot PC ranking" src="https://github.com/user-attachments/assets/e9672fa9-bcb8-43fa-b21d-a07ab4617b26" />
+
+This plot gives us how much variance (relative importance) of each principal component. Basically how much information each principal component captures, giving us a better perspective on how much information we can use in downstream analysis. 
+
+You want to keep enough PCs to capture the true biological signal in your data, but discard the later PCs which are more likely to represent technical noise. This plot helps you find the point of diminishing returns.
+
+The plot shows a steep drop for the first several PCs. With the elbow appearing at around P7. This means that the subsequent principalc components have diminishing returns in the amount of variance that the explain. It would be fair to choose only the amount of principal components until the elbow but with the foreknowledge that there are a lot of similar immune cells in this dataset that have smaller and similar populations, a more reasonable choice would be maximum 10 principal components.
+
+<img width="1201" height="483" alt="PCA analysis (PC1_2_3_4) comparing batches" src="https://github.com/user-attachments/assets/5b0abdf3-4646-4327-b507-6c1744e3cc52" />
+> Before batch correction
+
+To further validade the need for a batch correction I investigated whether main variation was being driven by these differences in technical aspects of the two batches. 
+
+Here we see that there is a subtle separation along PC1 and PC2 until the bottom right and top left of the graphs where a distinct separation of cells per batch is observable, even if they follow the same trend. The same can be seen in the graph comparing PC3 and PC4 although here it is even more pronounced, with the batches following different trends as well as being separated. 
+
+What this means: It means that a batch correction is necessary. But only necessary in the subset of highly variable genes (HVGs), since I am are only using the HVGs as input for PCA. Applying a complex statistical correction to the rest of the genes can be problematic. The algorithm might try to "correct" what is essentially random technical noise, potentially introducing new, artificial patterns (artifacts) into the data for these genes.
+
+7. Batch Correction: Step 7 in Code
+
+Based on the ScanPy recommendations, batch correction was done using scanpy.external.pp.bbknn (Batch Balanced KNN), which directly builds a batch-balanced neighborhood graph working seamlessly with downstream UMAP and clustering.
+
+
+
+
+
+<img width="821" height="622" alt="Neighbourhood graph for batch corrected UMAP" src="https://github.com/user-attachments/assets/a6b9c738-54c9-4b4c-8300-493d40ae52a8" />
+> Neighbourhood graph for batch corrected UMAP
+
+Here we can see thorough mixing of blue dots (batch 0) and orange dots (batch 1). In every single cluster visible on the plot, both colors are well represented. This is the primary goal and the most important indicator of a successful batch correction.
+
+Also note from AI: The correction has not collapsed the data into a single, unstructured blob. Instead, it has revealed a rich and well-defined cluster structure. You can clearly see at least 7-8 distinct "islands" or groups of cells. This strongly suggests that the correction has removed the technical noise while preserving the biological heterogeneity that you want to investigate. Each of these clusters likely represents a distinct cell type or state.
+
+Comparing this to the previous PCA plots where cells were starkly separated by batch, we can see that that segragation is now gone. And I'll now compare the PCA analysis before and after batch correction.
+ 
+6. Dimensionality Reduction: Step 6.2 in Code (after batch correction)
+
+Now returning to the PCA analysis with the batch corrected dataset.
+
+<img width="1455" height="480" alt="PCA analysis (PC1_2_3_4) comparing batches (after correction)" src="https://github.com/user-attachments/assets/4ef8e18c-319f-4453-ae8d-e3742d88f37d" />
+> After batch correction
+
+This PCA graph looks much better than the previous, with a clear shared trend in the comparison between PC3 and PC4 which had the greatest segregation in the PCA graph with batch correction. Also there is greater mixture in points overall.
+
 
 
