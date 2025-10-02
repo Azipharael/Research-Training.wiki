@@ -1,41 +1,3 @@
-Possible process suggested by chagpt:
-
-A — Which Tabula Muris Senis data to use
-
-Droplet (10x-like, 3′ bias): great for cell clustering, senescent cell detection via marker signatures, and per-cell RBP expression. Not suitable for full-length transcript fidelity (3′ only).
-
-FACS / Smart-seq2 (full-length): lower cell numbers, full transcript coverage — best for evaluating transcript integrity, splice isoforms, mismatch/error rates, transcript completeness.
-
-Bulk: depends on availability for certain tissues/timepoints — useful for validation/pseudobulk.
-
-Use both: identify senescent populations with droplet (large N), then dig into fidelity with Smart-seq2 FACS data where available.
-
-_avaliar o coverage entre as duas tecnicas_
-
-B — UPPMAX practical options (download vs stream)
-
-Recommended: download only the tissues/timepoints you need into /proj/uppmax2025-3-3/nobackup/TabulaMurisSenis_subset/.
-
-Streaming: aws s3 cp --no-sign-request s3://czb-tabula-muris-senis/<path> - | zcat | tool — good for quick tests, not for heavy analysis.
-
-C — Resource & storage recommendations (UPPMAX)
-
-Put raw/derived data in /proj/uppmax2025-3-3/nobackup/ (temporary project space).
-
-For droplet per tissue: estimate tens to a few hundred GB. For FACS/Smart-seq: smaller per sample but full-length BAMs can still be big.
-
-For heavy jobs (alignment/quantification) use core or node partitions depending on memory/threads required.
-
---------------
-
-selecionar um orgao - liver
-
-selectionar uma tecnica - smartseq2
-
-correr pipelinne tradicional - scanpy
-
-https://scanpy.readthedocs.io/en/stable/
-
 1. Preprocessing: Step 1 in Code
 
 Output: 
@@ -154,22 +116,25 @@ You want to keep enough PCs to capture the true biological signal in your data, 
 
 The plot shows a steep drop for the first several PCs. With the elbow appearing at around P7. This means that the subsequent principalc components have diminishing returns in the amount of variance that the explain. It would be fair to choose only the amount of principal components until the elbow but with the foreknowledge that there are a lot of similar immune cells in this dataset that have smaller and similar populations, a more reasonable choice would be maximum 10 principal components.
 
-<img width="1201" height="483" alt="PCA analysis (PC1_2_3_4) comparing batches" src="https://github.com/user-attachments/assets/5b0abdf3-4646-4327-b507-6c1744e3cc52" />
+<img width="1455" height="480" alt="PCA analysis (PC1_2_3_4) comparing batches (before correction)" src="https://github.com/user-attachments/assets/c33ef486-9cc0-499a-ba7f-ffbe062b73a4" />
 > Before batch correction
 
-To further validade the need for a batch correction I investigated whether main variation was being driven by these differences in technical aspects of the two batches. 
+To further validade the need for a batch correction I investigated whether main variation was being driven by these differences in technical aspects for the two batches. 
 
-Here we see that there is a subtle separation along PC1 and PC2 until the bottom right and top left of the graphs where a distinct separation of cells per batch is observable, even if they follow the same trend. The same can be seen in the graph comparing PC3 and PC4 although here it is even more pronounced, with the batches following different trends as well as being separated. 
+Here we see that there is a subtle separation along PC1 and PC2 until the bottom right and top left of the graphs where a distinct separation of cells per batch is observable, even if they follow the same trend. The same can be seen in the graph comparing PC3 and PC4 although here it is even more pronounced, but the batches still all follow the same trend. 
 
-What this means: It means that a batch correction is necessary. But only necessary in the subset of highly variable genes (HVGs), since I am are only using the HVGs as input for PCA. Applying a complex statistical correction to the rest of the genes can be problematic. The algorithm might try to "correct" what is essentially random technical noise, potentially introducing new, artificial patterns (artifacts) into the data for these genes.
+What this means: It further validates the possibility of a better representation of the data after a batch correction. But only necessary in the subset of highly variable genes (HVGs), since I am are only using the HVGs as input for PCA. Applying a complex statistical correction to the rest of the genes can be problematic. The algorithm might try to "correct" what is essentially random technical noise, potentially introducing new, artificial patterns (artifacts) into the data for these genes.
 
 7. Batch Correction: Step 7 in Code
 
 Based on the ScanPy recommendations, batch correction was done using scanpy.external.pp.bbknn (Batch Balanced KNN), which directly builds a batch-balanced neighborhood graph working seamlessly with downstream UMAP and clustering.
 
+<img width="640" height="480" alt="Neighbourhood graph before batch correction UMAP" src="https://github.com/user-attachments/assets/5d42a203-401a-41a7-843a-c7ad32e4d4a3" />
+> Neighbourhood graph before batch correction UMAP
 
+Here we can see clusters completely dominated by the different batches, which is not what we want and shows to force that the two samples have on the clustering. Further validating the need for a batch correction.
 
-
+I did a batch correction with the bbknn tool that uses a PCA analysis from before batch correction to develop the batch corrected data.
 
 <img width="821" height="622" alt="Neighbourhood graph for batch corrected UMAP" src="https://github.com/user-attachments/assets/a6b9c738-54c9-4b4c-8300-493d40ae52a8" />
 > Neighbourhood graph for batch corrected UMAP
@@ -178,16 +143,24 @@ Here we can see thorough mixing of blue dots (batch 0) and orange dots (batch 1)
 
 Also note from AI: The correction has not collapsed the data into a single, unstructured blob. Instead, it has revealed a rich and well-defined cluster structure. You can clearly see at least 7-8 distinct "islands" or groups of cells. This strongly suggests that the correction has removed the technical noise while preserving the biological heterogeneity that you want to investigate. Each of these clusters likely represents a distinct cell type or state.
 
-Comparing this to the previous PCA plots where cells were starkly separated by batch, we can see that that segragation is now gone. And I'll now compare the PCA analysis before and after batch correction.
+Comparing this to the previous UMAP plots where cells were starkly separated by batch, we can see that that segragation is now gone. 
+
+There is no point to comparing a before and after of the PCA because to validate the correction, I only need to look at the direct output of the correction method, meaning the UMAP created by bbknn. This is because BBKNN (Batch-Balanced K-Nearest Neighbors) does not change the PCA data itself.
+
+Instead, BBKNN works after the PCA step. It takes the uncorrected PCA as input and builds a special, modified neighborhood graph where it connects cells to their neighbors, giving preference to connecting cells from different batches.
  
-6. Dimensionality Reduction: Step 6.2 in Code (after batch correction)
+I do not need to re-run PCA. The purpose of the PCA was to serve as input for BBKNN. Now that BBKNN has created the integrated neighborhood graph, I can use that graph for clustering.
 
-Now returning to the PCA analysis with the batch corrected dataset.
+8. Clustering: Step 8 in Code
 
-<img width="1455" height="480" alt="PCA analysis (PC1_2_3_4) comparing batches (after correction)" src="https://github.com/user-attachments/assets/4ef8e18c-319f-4453-ae8d-e3742d88f37d" />
-> After batch correction
+First I will do the clustering based on the Leiden graph clustering method recommended by ScanPy, on the dataset before the batch correction.
 
-This PCA graph looks much better than the previous, with a clear shared trend in the comparison between PC3 and PC4 which had the greatest segregation in the PCA graph with batch correction. Also there is greater mixture in points overall.
+<img width="640" height="480" alt="UMAP plot of Leiden clusters before correction" src="https://github.com/user-attachments/assets/a5a1da8f-9f96-428c-befc-aeecc71d42b1" />
 
+Here in the first graph we have a central concentration of clusters that are heavily intermingled, and poorly defined, meaning that they are not necessarily together. These clusters are likely representations of the batch separation instead of true biological heterogeneity.
 
+Now I will do the clustering after the batch correction, to give a definitive answer on the need for a batch correction in our data.
 
+<img width="640" height="480" alt="UMAP plot of Leiden clusters" src="https://github.com/user-attachments/assets/6ae234cc-ca6b-40f1-8e4a-99f684bb9957" />
+
+Here in the second graph we can see that the clusters have a much better definition with more spacing. It is much less likely that these clusters represent the batch variation.
