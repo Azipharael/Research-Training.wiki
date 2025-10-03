@@ -1,4 +1,4 @@
-1. Preprocessing: Step 1 in Code
+# 1. Preprocessing: Step 1 in Code
 
 Output: 
 
@@ -25,7 +25,7 @@ uns/obsm/obsp=This means PCA, neighbor graph, clustering, and embeddings are alr
 
 That’s why the AnnData object prints “This is where adjacency matrices should go now” — it’s showing the existing connectivity matrices and embeddings. Basically the .h5ad is partially preprocessed.
 
-2. QC: Step 2 in Code
+# 2. QC: Step 2 in Code
 
 Specific gene IDs like Mt and HB can't be used because my data uses Ensembl style IDs, meaning that these prefixes don't match any gene and the counts that they would produce would be zero.
 
@@ -59,7 +59,7 @@ Scatter plot graph shows the comparison between total gene counts per cell in th
 
 What this means: This graph corroborates the information given by the violin plots, with the identification of the subset that could be doublets or over-expressed cells. The subtle difference in the batches could be sufficient for a batch correction, and is caused by technical factors. These could determine a better sequencing and an overall better average of unique and total gene counts for the second batch in comparison with the first batch.
 
-3. Doublet Detection: Step 3 in Code
+# 3. Doublet Detection: Step 3 in Code
 
 The tutorial says: "We can remove doublets by either filtering out the cells called as doublets, or waiting until we’ve done a clustering pass and filtering out any clusters with high doublet scores."
 
@@ -71,7 +71,7 @@ Since my batch effects were minor but relevant it is recommended to do a doublet
 
 These are the histograms that show cells based on doublet predicted score per batch. The output of the actual number of boolean values is 4 predicted doublets in the first (blue batch) and 19 for the second (orange) batch. This is in line with the interpretations of the distributions of the violin and scatter plots that saw a higher overall average unique gene counts and total gene counts per cell in the second batch. Since these are small numbers of cells I will remove them from the dataset to improve clustering downstream.
 
-4. Normalization: Step 4 in Code
+# 4. Normalization: Step 4 in Code
 
 Here I normalized the data based on the metric suggested by the ScanPy tutorial of median count depth with log1p transformation.
 
@@ -90,7 +90,7 @@ layers: 'counts'
 
 uns: includes 'log1p' → log-transformed normalized data is stored here.
 
-5. Feature Selection: Step 5 in Code
+# 5. Feature Selection: Step 5 in Code
 
 Here I want to reduce the dimensionality of the dataset and only include the most informative genes. To identify genes that exhibit high cell-to-cell variability, as these are more likely to be biologically significant and useful for distinguishing different cell types and states.
 
@@ -104,7 +104,7 @@ The right plot (NORMALIZED), where the dispersion values have been standardized.
 
 What this means: The "highly variable genes" (black dots) are now clearly identifiable as the points with high positive normalized dispersion scores. This plot confirms that the selection has successfully captured genes with variability that is statistically significant above the technical noise and the expected biological variance.
 
-6. Dimensionality Reduction: Step 6.1 in Code (before batch correction)
+# 6. Dimensionality Reduction: Step 6.1 in Code (before batch correction)
 
 Reduce the dimensionality of the data by running principal component analysis (PCA), which reveals the main axes of variation and denoises the data. I will use only the highly variable genes (HVGs) for PCA. 
 
@@ -125,7 +125,7 @@ Here we see that there is a subtle separation along PC1 and PC2 until the bottom
 
 What this means: It further validates the possibility of a better representation of the data after a batch correction. But only necessary in the subset of highly variable genes (HVGs), since I am are only using the HVGs as input for PCA. Applying a complex statistical correction to the rest of the genes can be problematic. The algorithm might try to "correct" what is essentially random technical noise, potentially introducing new, artificial patterns (artifacts) into the data for these genes.
 
-7. Batch Correction: Step 7 in Code
+# 7. Batch Correction: Step 7 in Code
 
 Based on the ScanPy recommendations, batch correction was done using scanpy.external.pp.bbknn (Batch Balanced KNN), which directly builds a batch-balanced neighborhood graph working seamlessly with downstream UMAP and clustering.
 
@@ -151,7 +151,7 @@ Instead, BBKNN works after the PCA step. It takes the uncorrected PCA as input a
  
 I do not need to re-run PCA. The purpose of the PCA was to serve as input for BBKNN. Now that BBKNN has created the integrated neighborhood graph, I can use that graph for clustering.
 
-8. Clustering: Step 8 in Code
+# 8. Clustering: Step 8 in Code
 
 First I will do the clustering based on the Leiden graph clustering method recommended by ScanPy, on the dataset before the batch correction.
 
@@ -165,7 +165,7 @@ Now I will do the clustering after the batch correction, to give a definitive an
 
 Here in the second graph we can see that the clusters have a much better definition with more spacing. It is much less likely that these clusters represent the batch variation.
 
-9. Cell Annotation: Step 9 in Code
+# 9. Cell Annotation: Step 9 in Code
 
 Making a callback to the procedures of the paper, they: "To investigate whether cell annotations were consistent across the entire organism, we used the bbknn batch-alignment algorithm6 to correct for method-associated batch effects. After batch correction, we clustered all cells using an unbiased, graph-based clustering approach and assessed the co-occurrence of similarly annotated cells in the same clusters. For example, cells annotated as B cells or endothelial cells tend to occupy the same clusters irrespective of their tissue of origin or the method with which they were processed."
 
@@ -179,11 +179,11 @@ But how did they annotate the cells?
 
 Because their dataset was so large, a new procedure had to be made to efficiently annotate the cells. In my case there is no need for that and a conventional annotation will work well.
 
-9.1/.2 Exploring Resolution: Step 9.1 and 9.2 in Code
+## 9.1/.2 Exploring Resolution: Step 9.1 and 9.2 in Code
 
 After exploring resolution for the granularity of the clustering of the UMAP Leiden graphs, I chose the conventional 0.50 resolution because it discerned well defined clusters from the data without over simplifying or over complicating.
 
-9.3/4 Marker gene set: Step 9.3 and 9.4 in Code
+## 9.3/4 Marker gene set: Step 9.3 and 9.4 in Code
 
 Here the goal is to assign a preliminary identity to your clusters based on existing biological knowledge. It answers the question: "Do my clusters correspond to the cell types I expect to find?".
 
@@ -232,7 +232,7 @@ cell_type_corrected
 
 The second image is the result of the manual annotation, and as we can see when comparing to the Leiden clusters graph with 0.5 resolution, there are less clusters that share the same cell type with others. Most likely the batch correction fixed this issue, but only to a certain extent. It seems like there is still a cluster that could perhaps use a higher resolution to divide its cells in a better way. Also here we have a cluster that does not correlate with any marker gene. Perhaps because it was a poor choice of marker genes on my side, but for there to be a comparison of annotation between with and without batch correction this marker gene set must be the same. I will try to increase the resolution after corroborating these results with a DEGs annotation analysis, to hopefully have better differentiation and no cluster sharing the same cell type annotation.
 
-9.5/6 Differentially expressed genes (DEG) as markers type manual annotation: Step 9.5 and 9.6 in Code
+## 9.5/6 Differentially expressed genes (DEG) as markers type manual annotation: Step 9.5 and 9.6 in Code
 
 Here the goal is to validate your annotations and discover the most defining features of each cluster in your specific dataset. It answers the question: "What does the data itself say is most special about these groups of cells?".
 
@@ -330,3 +330,6 @@ Sh3bgrl3: Member of the SH3 domain-binding family, expressed in multiple tissues
 In the bubble of the corroboration of the Marker gene set results with these it seems on track. All genes are specific to the cell type that they have been assigned. Unfortunetly the Unknown cluster did not express cell type specific genes that could have enabled us to discern what cell type they were.
 
 Again, I believe that increasing the resolution of the Leiden clustering of this batch corrected data may help us parse out more of its heterogeneity.
+
+# 10. Annotation of the batch corrected dataset with higher Leiden resolution
+
