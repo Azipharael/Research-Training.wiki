@@ -164,3 +164,169 @@ Now I will do the clustering after the batch correction, to give a definitive an
 <img width="640" height="480" alt="UMAP plot of Leiden clusters" src="https://github.com/user-attachments/assets/6ae234cc-ca6b-40f1-8e4a-99f684bb9957" />
 
 Here in the second graph we can see that the clusters have a much better definition with more spacing. It is much less likely that these clusters represent the batch variation.
+
+9. Cell Annotation: Step 9 in Code
+
+Making a callback to the procedures of the paper, they: "To investigate whether cell annotations were consistent across the entire organism, we used the bbknn batch-alignment algorithm6 to correct for method-associated batch effects. After batch correction, we clustered all cells using an unbiased, graph-based clustering approach and assessed the co-occurrence of similarly annotated cells in the same clusters. For example, cells annotated as B cells or endothelial cells tend to occupy the same clusters irrespective of their tissue of origin or the method with which they were processed."
+
+So far I have used the same batch alignment tool but throughout my analyses, working on a subset of the whole data that they used (only one tissue). 
+
+But how did they annotate the cells?
+
+"Data from the 3-month time point—which has previously been published and constitutes the Tabula Muris5—represents approximately 20% of the cells in the entire dataset, and was used as a basis from which to perform semi-automated cell-type annotation of the data from the additional time points (Fig. 1b, Extended Data Fig. 4b). Using this approach, we were able to automatically annotate more than 70% of the cells. All the automated cell annotations were reviewed and approved by human experts, and the remaining cells were annotated by hand"
+
+"Cell type annotation. To define cell types we analysed each organ independently but combining all ages. In brief, we performed principal component analysis on the most variable genes between cells, followed by Louvain and Leiden graph-based clustering. Next we subset the data for 3 months (Tabula Muris5) and computed how many cell types map to each individual cluster. For the clusters that had a single 1:1 mapping (cluster:cell type) we propagated the annotations for all ages; in case there is a 1:many mapping we flagged that cluster for manual validation. Step-by-step instructions to reproduce this method are available from GitHub. For each cluster, we provide annotations in the controlled vocabulary of the cell ontology57 to facilitate inter-experiment comparisons. Using this method, we were able to annotate automatically (around 1 min per tissue) more than 70% of the dataset. The automatic annotations were then reviewed by each of the tissue experts leading to a fully curated dataset for all the cell types in the Tabula Muris Senis."
+
+Because their dataset was so large, a new procedure had to be made to efficiently annotate the cells. In my case there is no need for that and a conventional annotation will work well.
+
+9.1/.2 Exploring Resolution: Step 9.1 and 9.2 in Code
+
+After exploring resolution for the granularity of the clustering of the UMAP Leiden graphs, I chose the conventional 0.50 resolution because it discerned well defined clusters from the data without over simplifying or over complicating.
+
+9.3/4 Marker gene set: Step 9.3 and 9.4 in Code
+
+Here the goal is to assign a preliminary identity to your clusters based on existing biological knowledge. It answers the question: "Do my clusters correspond to the cell types I expect to find?".
+
+In the manual annotation of the clusters to the cell types based on this marker set, I only assigned cell types to the clusters that presented above 50% fraction of cells in that group that had a high mean expression of a gene that corresponded with that cell type. I did not assign below 50% because I did not find that this expression was relevant enough in that little fraction of cells.
+
+For the Marker gene set manual annotation on the dataset without batch correction we have this result: 
+
+Finished mapping cluster numbers to cell type names.
+
+Value counts for the new 'cell_type' annotation:
+
+cell_type
+
+* Hepatocyte                      417
+* Kupffer Cell                    287
+* LSEC                            269
+* Hepatocyte/Stellate_mix         238
+* T/NK cell                       216
+* Hepatocyte/Cholangiocyte_mix    146
+* B cell                           83
+
+<img width="2173" height="600" alt="UMAP plot for Leiden Clustering with different clustering solutions (without batch correction)" src="https://github.com/user-attachments/assets/6ea217e9-c7aa-41bb-ad45-1e9b6af63a4f" />
+
+<img width="1599" height="1224" alt="UMAP with manual cell type annotation (without batch correction)" src="https://github.com/user-attachments/assets/e0e4c320-5e60-41eb-9a8c-04397a5bd777" />
+
+The second image is the result of the manual annotation, and as we can see when comparing to the Leiden clusters graph with 0.5 resolution, there are clusters that have been identified as the same cell type. This is most likely an example of a batch effect.
+
+For the Marker gene set manual annotation on the dataset with batch correction we have this result: 
+
+Finished mapping cluster numbers to new cell type names.
+
+Value counts for the new 'cell_type_corrected' annotation:
+
+cell_type_corrected
+
+* Hepatocyte                      549
+* LSEC                            280
+* Unknown                         246
+* T/NK cell                       215
+* Hepatocyte/Cholangiocyte_mix    200
+* Kupffer Cell                    166
+
+<img width="2173" height="600" alt="UMAP plot for Leiden Clustering with different clustering solutions (with batch correction)" src="https://github.com/user-attachments/assets/04ff80ec-ee41-4a4f-9965-edfff90b0d80" />
+
+<img width="1027" height="930" alt="UMAP with manual cell type annotation (with batch correction)" src="https://github.com/user-attachments/assets/264fb287-7b33-4bdd-9ab6-943e6d852a65" />
+
+The second image is the result of the manual annotation, and as we can see when comparing to the Leiden clusters graph with 0.5 resolution, there are less clusters that share the same cell type with others. Most likely the batch correction fixed this issue, but only to a certain extent. It seems like there is still a cluster that could perhaps use a higher resolution to divide its cells in a better way. Also here we have a cluster that does not correlate with any marker gene. Perhaps because it was a poor choice of marker genes on my side, but for there to be a comparison of annotation between with and without batch correction this marker gene set must be the same. I will try to increase the resolution after corroborating these results with a DEGs annotation analysis, to hopefully have better differentiation and no cluster sharing the same cell type annotation.
+
+9.5/6 Differentially expressed genes (DEG) as markers type manual annotation: Step 9.5 and 9.6 in Code
+
+Here the goal is to validate your annotations and discover the most defining features of each cluster in your specific dataset. It answers the question: "What does the data itself say is most special about these groups of cells?".
+
+First of all the ScanPy tutorial suggests using Pseudobulking: It means you computationally "pool" the data. You take all the raw counts from the cells of a single type within one sample and add them together. But this is better for a comparison of cell types between different groups, like sex and age. In my case this is not necessary and the standard sc.tl.rank_genes_groups tool is enough for now.
+
+For the DEG as markers manual annotation on the dataset without batch correction we have this result:
+
+<img width="2400" height="1200" alt="Rank graph of the top marker genes for each cell type compared to other cell types (without batch correction)" src="https://github.com/user-attachments/assets/87f8c4c3-81e4-4469-8bdd-c16a1c502e60" />
+
+<img width="2253" height="843" alt="Annotated Dotplot graph of cell percentage and gene expression for the clusters (without batch correction)" src="https://github.com/user-attachments/assets/4d1f14eb-c966-4d1e-85db-037def2bc587" />
+
+Comparing the first result with the Dotplot of the Marker gene set we can see (clusters):
+
+* B-cell: Cd79a/b / H2-Eb1
+Cd79a and Cd79b are part of the B-cell receptor complex and are classical B-lymphocyte markers, expressed throughout B-cell development and maintained in most B-cell neoplasms. (Mason et al., 1995)
+
+H2-Eb1 is part of the MHC class II complex, expressed on antigen-presenting cells, including B-cells. (Zheng et al., 2023) 
+
+* Hepatocyte: Serpina1a/b/c / Ttr / Apoc3
+Serpina1 (alpha-1 antitrypsin) is a predominant hepatocyte gene and extensively used as a periportal hepatocyte marker.
+
+Ttr (transthyretin) is produced by hepatocytes and is a classic hepatocyte marker and involved in amyloid diseases.
+
+Apoc3 (apolipoprotein C-III) is also highly hepatocyte-specific and used in single-cell and spatial transcriptomics to mark hepatic cells.
+
+* Hepatocyte/Cholangiocyte: Serpinc1 / Plg / F2
+Serpinc1 (antithrombin), Plg (plasminogen), and F2 (prothrombin) are all classic plasma proteins synthesized in hepatocytes. They can be expressed in bipotential hepatoblasts—cells capable of differentiating into both hepatocyte and cholangiocyte lineages, fitting the cluster annotation.
+
+* Hepatocyte/Stellate: Rn45s / Apoa1
+Apoa1 is a dominant liver-expressed apolipoprotein and marks hepatocytes but is also implicated in stellate cell interactions in liver spheroid models.
+
+Rn45s codes for ribosomal RNA and is ubiquitous; its overexpression may signal transcriptionally active cells but is not specific for stellate versus hepatocyte identity.
+
+* Kupffer cell: Tyrobp / Ctss / Tmsb4x
+Tyrobp (DAP12) is a core microglial/macrophage immune signaling molecule, including in Kupffer cells.
+
+Ctss (cathepsin S) is an immune protease expressed in macrophages and activated hepatic stellate cells.
+
+Tmsb4x (thymosin beta 4) is found variably in hepatic immune populations.
+
+* LSEC: Clec45 / Ptprb / Sepp1
+Clec4g (liver and lymph node sinusoidal endothelial cell C-type lectin) is a specific marker for LSECs.
+
+Ptprb (VE-PTP) and Sepp1 (selenoprotein P) are implicated in LSEC function and vascular endothelium, as confirmed in single-cell and comparative endothelial literature.
+
+* T/NK cell: H2K1 / H2D1 / Shisa5
+H2-K1 and H2-D1 are MHC class I molecules essential for T-cell antigen presentation and regulate NK cell cytotoxicity.
+
+Shisa5 participates in T-cell signaling and apoptosis and is associated with activated immune phenotypes.
+
+Based on this, most if not all cluster annotations based on the marker gene set are corroborated by the DEGs analysis.
+
+For the DEG as markers manual annotation on the dataset with batch correction we have this result:
+
+<img width="2400" height="1200" alt="Rank graph of the top marker genes for each cell type compared to other cell types (with batch correction)" src="https://github.com/user-attachments/assets/59d4404f-82fe-401a-840b-80d1b37d0de3" />
+
+<img width="2025" height="712" alt="Annotated Dotplot graph of cell percentage and gene expression for the clusters (with batch correction)" src="https://github.com/user-attachments/assets/1e378383-d796-42b2-ac7f-556a7409ef24" />
+
+Comparing the first result with the Dotplot of the Marker gene set we can see (clusters):
+
+* Hepatocyte: Serpina1b/c / Gsta3
+Serpina1b/c (isoforms of alpha-1 antitrypsin): Expressed predominantly in hepatocytes and induced during hepatocyte differentiation and liver development.
+
+Gsta3 (Glutathione S-transferase A3): A classic liver detoxification enzyme highly expressed in hepatocytes.
+
+* Hepatocyte/Cholangiocyte: Vtn / Gc / Cyp2F2
+Vtn (Vitronectin): Extracellular matrix and plasma glycoprotein produced in the liver with some expression in hepatobiliary cells.
+
+Gc (Group-specific component, Vitamin D binding protein): Classic plasma protein synthesized by hepatocytes and expressed in hepatobiliary lineage.
+
+Cyp2f2: Cytochrome P450 family member; while mainly linked to metabolic activity in hepatocytes, some isoforms and related enzymes can be upregulated during hepatic differentiation or injury responses that involve biliary cells.
+
+* Kupffer cell: C1qc / C1qa / C1qb
+C1qc, C1qa, C1qb (Complement C1q subunits): These are classic highly specific markers for tissue-resident liver macrophages (Kupffer cells) and have been confirmed across multiple species and studies
+
+* LSEC: Clec48 / Ptprb / Sepp1
+Clec4g/Clec4f/Clec48 (liver and lymph node sinusoidal endothelial cell lectin): Validated marker for liver sinusoidal endothelial cells (LSEC).
+
+Ptprb (VE-PTP): Enriched in LSECs and vascular endothelium.
+
+Sepp1 (Selenoprotein P): Serves in selenium transport and has strong hepatic and LSEC expression.
+
+* T/NK cell: H2K1 / H2D1 / Shisa5
+H2K1, H2D1 (MHC class I genes): Canonically expressed on all nucleated cells but especially critical for antigen presentation in T cells and for recognition by NK cells.
+
+Shisa5: Apoptosis modulator with broad immune function, including T cell regulation.
+
+* Unknown: Coro1a / H3F3a / Sh3bgrl3
+Coro1a (Coronin 1A): Component of the actin cytoskeleton, highly expressed in lymphocytes (especially T-cells), but also present in CNS and other tissues.
+
+H3F3a (Histone H3.3A): Encodes a variant of histone H3, broadly expressed as a core nuclear component with no cell-type specificity.
+
+Sh3bgrl3: Member of the SH3 domain-binding family, expressed in multiple tissues and cellular contexts but not specific to any one lineage.
+
+In the bubble of the corroboration of the Marker gene set results with these it seems on track. All genes are specific to the cell type that they have been assigned. Unfortunetly the Unknown cluster did not express cell type specific genes that could have enabled us to discern what cell type they were.
+
+Again, I believe that increasing the resolution of the Leiden clustering of this batch corrected data may help us parse out more of its heterogeneity.
