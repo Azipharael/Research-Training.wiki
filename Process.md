@@ -333,3 +333,80 @@ Again, I believe that increasing the resolution of the Leiden clustering of this
 
 # 10. Annotation of the batch corrected dataset with higher Leiden resolution
 
+Since the clustering and annotation of the batch corrected dataset was not significantly better than the non batch corrected dataset annotation, I decided to try to cluster and annotate the batch corrected dataset at a higher leiden resolution and try to capture more biological heterogeneity.
+
+For this a needed to update the marker gene set to include more cell types, since with a higher leiden resolution comes more clusters. The resolution chosen was 1.00 (up from 0.5) and the updated marker gene set was:
+
+'Hepatocyte': ['Alb', 'Apoa1', 'G6pc'],
+
+'LSEC': ['Pecam1', 'Stab2', 'Vwf'], 
+
+'Stellate Cell': ['Acta2', 'Dcn', 'Lrat'],  
+   
+'Cholangiocyte': ['Krt19', 'Sox9', 'Epcam'], 
+   
+'Kupffer Cell': ['Clec4f', 'Cd68', 'Marco'], 
+  
+'Neutrophil': ['S100a8', 'S100a9', 'Mpo'],  
+   
+'B cell': ['Cd79a', 'Ms4a1'],
+
+'CD4 T cell': ['Cd4', 'Il7r', 'Cd3d'],  
+        
+'CD8 T cell': ['Cd8a', 'Cd8b1', 'Cd3d'], 
+        
+'NK cell': ['Nkg7', 'Gzma', 'Gzmb', 'Ncr1']
+
+<img width="2173" height="600" alt="UMAP plot for Leiden Clustering with different clustering resolutions (with batch correction) AGAIN" src="https://github.com/user-attachments/assets/1cd337bf-ed49-4ca1-8ff4-81ce341f742b" />
+
+This was the result: 
+
+cell_type_corrected
+
+* Hepatocyte                      575
+* Kupffer Cell                    284
+* LSEC                            280
+* Hepatocyte/Cholangiocyte_mix    174
+* CD4/CD8/NK_mix                  163
+* B cell                          139
+* NK cell                          24
+* Neutrophil                       17
+
+<img width="2476" height="1235" alt="Rank graph of the top marker genes for each cell type compared to other cell types (with batch correction) at 1 00 resolution" src="https://github.com/user-attachments/assets/c5410e74-990c-4d90-9d88-c3faca4073ea" />
+
+<img width="2265" height="800" alt="Annotated Dotplot graph of cell percentage and gene expression for the clusters (with batch correction) at 1 00 resolution" src="https://github.com/user-attachments/assets/4138d210-da28-4819-8200-8c0bb9870b70" />
+
+Comparing the first result with the Dotplot of the Marker gene set we can see (clusters):
+
+* B cell: Rpl18a / Cd79a / Cd79b
+Cd79a and Cd79b are well-established B cell markers associated with the B-cell receptor complex and signaling, specifically indicative of B cell lineage. Rpl18a is a ribosomal protein and a housekeeping gene, less specific but expressed broadly.
+
+* CD4/CD8/NK mix: H2-K1 / H2-D1 / Shisa5
+H2-K1 and H2-D1 are MHC class I genes involved in antigen presentation, expressed in many immune cells including T cells and NK cells. Shisa5 is a regulator of apoptosis, less cell-type specific. These genes can represent a mixed immune population including CD4, CD8 T cells, and NK cells.
+
+* Hepatocyte: Serpina1b / Serpina1a /Serpina1c
+Serpina1a, Serpina1b, and Serpina1c are members of the SerpinA1 family encoding alpha-1 antitrypsin isoforms, strongly expressed in hepatocytes, confirming their hepatocyte specificity.
+
+* Hepatocyte/Cholangiocyte mix: Gc / Vtn / Hsd17b13
+Gc (group-specific component or vitamin D binding protein), Vtn (vitronectin), and Hsd17b13 (17-beta-hydroxysteroid dehydrogenase 13) are expressed in liver cells. Hsd17b13 is particularly hepatocyte-specific, but some expression in cholangiocytes may occur, consistent with a mixed population.
+
+* Kupffer Cell: Ctss / Tmsb4x / Tyrobp
+Ctss (cathepsin S), Tmsb4x (thymosin beta 4 X-linked), and Tyrobp (DAP12) are associated with macrophage lineage and Kupffer cells in the liver, confirming Kupffer cell identity.
+
+* LSEC: Clec4g / Ptprb / Sepp1
+Clec4g, Ptprb, and Sepp1 are known LSEC markers involved in endothelial and immune regulation in liver sinusoids.
+
+* NK cell: Nkg7 / Tmsb4x / H2-D1
+Nkg7 is a highly specific cytotoxic marker for NK and cytotoxic T cells; Tmsb4x is more broadly expressed but found in immune cells; H2-D1 is an MHC class I gene expressed in many immune cells. This combination appropriately includes NK cells
+
+* Neutrophil: Tyrobp / Srgn / Malat1
+This set is suitable for including neutrophil-associated cells (especially with Srgn and Tyrobp), but none of the genes are considered highly exclusive for neutrophils; Srgn is the most directly relevant, while Tyrobp overlaps with other myeloid populations and Malat1 is broadly expressed. 
+
+Based on this we can see that the DEG analysis corroborates the marker gene set analysis.
+
+<img width="1256" height="1095" alt="UMAP with manual cell type annotation (with batch correction) at 1 00 resolution" src="https://github.com/user-attachments/assets/6743aa96-c8e8-425f-831d-5dccc448b5e1" />
+
+<img width="796" height="708" alt="Template clustering from tabula consortium" src="https://github.com/user-attachments/assets/75ff71e4-f0c2-4922-be8b-963b905e46fd" />
+
+Comparing these two plots the similarity is not immediatly apparent, but if we rotate my plot it becomes stark and the results finally make some sense.
+
