@@ -78,6 +78,21 @@ Is a plate-based method that captures full-length transcripts from individual ce
 
 In addition Smart-seq3 is being developed, which is an improved version of the Smart-seq2 single-cell RNA sequencing protocol that offers higher sensitivity, better transcript coverage, and the addition of unique molecular identifiers (UMIs) for more accurate quantification of RNA molecules.
 
+### FACS VS DROPLET
+
+| Feature | Droplet-based (e.g., 10x Genomics, Drop-seq) | FACS / Plate-based (e.g., Smart-seq2) |
+|----------|----------------------------------------------|----------------------------------------|
+| **Throughput** | High — 1,000 to 100,000+ cells per run | Low — 100 to 1,000 cells per run |
+| **Depth per cell** | Shallow (500–3,000 genes detected) | Deep (often 8,000+ genes detected) |
+| **Transcript coverage** | 3′ or 5′ biased | Full-length transcripts |
+| **Doublet rate** | Higher (1–5%) | Very low (sorted single cells) |
+| **Ambient RNA contamination** | Common, due to free RNA in droplets | Minimal |
+| **Detection sensitivity** | Lower — many dropouts (zero counts) | Higher — detects lowly expressed genes |
+| **Noise / Sparsity** | High | Low |
+| **Cost per cell** | Low | High |
+| **Scalability** | Excellent | Limited |
+| **Use cases** | Population-level profiling, discovery of broad cell types | Detailed transcriptomics, isoform analysis, reference atlases |
+
 # Techniques to investigate scRNA-seq:
 
 * Trajectory Analysis: transforms static single-cell data into a dynamic, temporal model of cellular processes, offering deep insight into biological complexity and transition mechanisms.
