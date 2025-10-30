@@ -185,3 +185,52 @@ Refers to technologies that combine the spatially resolved measurement of multip
 * Microfluidics and Barcoding: Technologies employing tiny fluid channels and molecular barcodes to isolate and tag individual cells or tissue regions for spatial multi-omics profiling.
 
 * Computational and Informatics Platforms: Advanced software and algorithms designed to integrate, analyze, and visualize complex spatial multi-omics datasets, enabling biological insight from high-dimensional, spatially resolved data.
+
+# Normalization methods for processing the data
+
+## Counts Per Million (CPM) / Library Size Normalization:
+
+For each cell, the raw count of each gene is divided by the total number of counts in that cell, and then multiplied by a scaling factor (like 1,000,000 for CPM).
+
+Cons:
+
+- Dominated by Highly Expressed Genes: The total count can be skewed by a few highly expressed genes, leading to inaccurate normalization for other genes.
+
+- Doesn't Stabilize Variance: The relationship between a gene's mean expression and its variance changes with expression level. CPM does not correct for this, which can cause issues in downstream analyses like PCA or differential expression.
+
+- Sensitive to Zeros (Sparsity): It does not specifically model the high number of zero counts, which are a mix of true biological absence and technical dropouts.
+
+## Log-Transformation (e.g., Log(CPM + 1))
+
+After calculating CPM, you take the natural logarithm of the values, often after adding a "pseudocount" of 1 to avoid taking the log of zero.
+
+> This is what I did!
+
+Cons: 
+
+- The "Pseudocount" is Arbitrary: The choice of the pseudocount (e.g., 1) can introduce bias, especially for genes with very low counts.
+
+- Doesn't Perfectly Stabilize Variance: While it helps, the log-transformation may not fully remove the mean-variance relationship in scRNA-seq data.
+
+## Scran Normalization (Pooling-Based Size Factors)
+
+Instead of using all genes to estimate library size, Scran first pools cells with similar expression profiles. It then calculates size factors within these pools and de-convolutes them to get robust, cell-specific factors.
+
+Cons: 
+
+- Computationally More Intensive: Can be slower than simple CPM, especially on very large datasets.
+
+- Requires Careful Pooling: The performance can depend on how well the cell pooling step works. If cell populations are very distinct, pooling might be less effective.
+
+## SCTransform (Regularized Negative Binomial Model)
+
+It uses a regularized negative binomial model to estimate gene expression. It directly models the relationship between a gene's mean expression and its variance, effectively removing this technical variation from the data. The output is "Pearson residuals," which can be used directly in downstream analyses like PCA.
+
+Cons: 
+
+- Computationally Intensive: Can be significantly slower and more memory-hungry than other methods, although recent versions have improved this.
+
+- Can Be a "Black Box": The underlying statistical model is more complex, which can make it harder to intuitively understand what's happening to the data.
+
+- Potential to Over-Correct: In some cases, it might remove subtle but real biological variation along with technical noise.
+
