@@ -234,3 +234,16 @@ Cons:
 
 - Potential to Over-Correct: In some cases, it might remove subtle but real biological variation along with technical noise.
 
+# Batch effect correction methods and tools for removing noise/unwanted signals from the data
+
+## sc.pp.regress_out:
+
+For simple, linear effects and covariates. It is excellent for variables like percent_mt (mitochondrial percentage), n_counts, cell cycle scores, or simple discrete variables like sex. It's easy to understand and implement.
+
+The cons are: When your "batch" variable is heavily confounded with your biological variable of interest. For example, if all your "young" samples were processed in Batch A and all "old" samples in Batch B, regress_out might accidentally remove some of the true aging signal. It also only corrects for linear relationships.
+
+## Harmony, BBKNN, Scanorama:
+
+For complex, non-linear batch effects or integrating multiple datasets. These methods are designed to mix datasets where the batch effect is more complicated than a simple linear shift. They work by adjusting the low-dimensional representation of the data (like the PCA or the neighborhood graph) rather than modifying the expression matrix directly.
+
+The cons are: They are more of a "black box" than a simple regression. They are primarily for integrating different experiments, not necessarily for correcting for a simple biological covariate like sex within a single experiment.
