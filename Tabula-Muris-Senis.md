@@ -30,7 +30,7 @@ This approach is particularly valuable for in-depth characterization of specific
 
 ###  Sorting Process:
 
-The cell suspension, from tissue embeded in a liquid suspension, is directed into the FACS machine, which funnels the cells into a stream so they pass one-by-one through a laser beam. The laser excites the fluorescent labels, which are antibodies, on each cell. Detectors measure the light scattered and the fluorescence emitted, providing information about the cell's size, granularity, and the markers it expresses.
+The cell suspension, from tissue embeded in a liquid suspension (PBS - phosphate buffered saline buffer), is directed into the FACS machine, which funnels the cells into a stream so they pass one-by-one through a laser beam. The laser excites the fluorescent labels, which are antibodies, on each cell. Detectors measure the light scattered and the fluorescence emitted, providing information about the cell's size, granularity, and the markers it expresses.
 
 Based on this information, the instrument applies a precise electrical charge to the droplet containing the cell of interest. As the charged droplet passes through an electric field, based on its charge it is deflected into a specific collection vessel. For this study, the instrument sorted single, individual cells directly into the wells of 384-well microtiter plates, with each well containing the necessary reagents to immediately lyse the cell and stabilize its RNA.
 
