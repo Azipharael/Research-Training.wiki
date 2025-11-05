@@ -4,7 +4,7 @@
 | **PanSci Atlas (Zhang et al., 2025)**   | Mouse    | >20 tissues                         | Droplet (10x)            | 21 million+ cells, broad multi-tissue profiling                     | [Science 2025 ](https://www.science.org/doi/10.1126/science.adn3949)                         |                        
 | **AgeAnno (2023)**                       | Human    | Multiple human tissues               | Various (scRNA, scATAC, etc.)    | Aggregates diverse datasets, human aging multi-tissue atlas        | [Nucleic Acids Res 2023  ](https://academic.oup.com/nar/article/51/D1/D805/6749541?login=false)            |                        
 | **HCATA (2025)**               | Human    | Multiple human tissues                     | Various scRNA methods             | Comprehensive human aging atlas                                       | [Nat Comm 2025](https://www.nature.com/articles/s42003-025-08845-8)                        |
-| **Kimmel et al., 2019**                  | Mouse    | Kidney, Lung, Spleen                | scRNA-seq                       | >50,000 cells profiled in 3 tissues; common and unique aging features across cell types | [PMC6886498](https://pmc.ncbi.nlm.nih.gov/articles/PMC6886498/)                           |
+| **Kimmel et al., (2019)**                  | Mouse    | Kidney, Lung, Spleen                | scRNA-seq                       | >50,000 cells profiled in 3 tissues; common and unique aging features across cell types | [PMC6886498](https://pmc.ncbi.nlm.nih.gov/articles/PMC6886498/)                           |
 | **HuTAge (2024)**          | Human    | Multiple human tissues                    | FACS (Smart-seq2) + Droplet (10x)  | Comprehensive age-dependent transcriptomic modules across human tissues | [BioRxiv 2024](https://www.biorxiv.org/content/10.1101/2024.08.07.606269v1.full.pdf)          |
 
 1. Tabula Muris Senis (scRNA-seq)
@@ -69,4 +69,12 @@ _Data was collected, not generated_: Integration of cross-tissue age-related inf
 Tissues: 24 tissues
 
 "HuTAge aims to (i) provide comprehensive cross-tissue and single-cell transcriptomic data, (ii) facilitate the identification of age-related molecular signatures across various tissues and cell types, and (iii) enable the exploration of age-dependent change s in gene expression, cell-cell interactions, and transcription factor (TF) activities. "
+
+***
+
+7. Zhang et. al 2021
+
+https://doi.org/10.7554/eLife.62293
+
+"our analysis highlights the power of scRNA-seq in studying aging and provides a comprehensive catalog of aging-related gene signatures across diverse tissue-cell types."
 
