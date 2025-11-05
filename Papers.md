@@ -1,0 +1,72 @@
+| Study / Reference                      | Organism | Tissue(s)                              | Technology                       | Notes                                                                 | Reference                                    |
+|----------------------------------------|----------|--------------------------------------|----------------------------------|----------------------------------------------------------------------|----------------------------------------------|
+| **Tabula Muris Senis (2020)**          | Mouse    | 23 tissues      | FACS (Smart-seq2) + Droplet (10x)      | Large multi-organ atlas >350k cells across lifespan                | [PMC8240505](https://pmc.ncbi.nlm.nih.gov/articles/PMC8240505/)                           |
+| **PanSci Atlas (Zhang et al., 2025)**   | Mouse    | >20 tissues                         | Droplet (10x)            | 21 million+ cells, broad multi-tissue profiling                     | [Science 2025 ](https://www.science.org/doi/10.1126/science.adn3949)                         |                        
+| **AgeAnno (2023)**                       | Human    | Multiple human tissues               | Various (scRNA, scATAC, etc.)    | Aggregates diverse datasets, human aging multi-tissue atlas        | [Nucleic Acids Res 2023  ](https://academic.oup.com/nar/article/51/D1/D805/6749541?login=false)            |                        
+| **HCATA (2025)**               | Human    | Multiple human tissues                     | Various scRNA methods             | Comprehensive human aging atlas                                       | [Nat Comm 2025](https://www.nature.com/articles/s42003-025-08845-8)                        |
+| **Kimmel et al., 2019**                  | Mouse    | Kidney, Lung, Spleen                | scRNA-seq                       | >50,000 cells profiled in 3 tissues; common and unique aging features across cell types | [PMC6886498](https://pmc.ncbi.nlm.nih.gov/articles/PMC6886498/)                           |
+| **HuTAge (2024)**          | Human    | Multiple human tissues                    | FACS (Smart-seq2) + Droplet (10x)  | Comprehensive age-dependent transcriptomic modules across human tissues | [BioRxiv 2024](https://www.biorxiv.org/content/10.1101/2024.08.07.606269v1.full.pdf)          |
+
+1. Tabula Muris Senis (scRNA-seq)
+* Drop-seq (Droplet + 10x seq)
+* FACS + Smart-seq 2
+
+Tissues:
+* Aorta / BAT (Brown Adipose Tissue) / Bladder / Brain Myeloid and Non Myeloid/ Diaphragm / Fat / GAT (Gonadal Adipose Tissue) / Heart / Kidney / Large Intestine / Limb Muscle / Liver / Lung / MAT (Marrow Adipose Tissue) / Mammory Gland / Marrow / Pancreas / SCAT (Subcutaneous Adipose Tissue) / Skin / Spleen / Thymus / Tongue / Trachea
+
+"The Tabula Muris Senis is a comprehensive resource for the cell biology community which offers a detailed molecular and cell-type specific portrait of aging."
+
+***
+
+2. PanSci Atlas (snRNA-seq)
+* EasySci: Sequencing protocol like Smart-seq 2. It employs combinatorial indexing to barcode nuclei in a high-throughput manner without requiring physical cell isolation methods like FACS or microfluidic droplet encapsulation.
+
+It is a sequencing protocol optimized for large-scale, cost-effective single-cell transcriptome profiling. Highly scalable, less reliant on microfluidics or FACS.
+
+Tissues: Brain / BAT / Stomach / Kidney / Jejunum / Ileum / Colon / Perigonadal adipose tissue / Muscle / Inguinal adipose tissue / Duodenum / Liver / Lung / Heart
+
+"PanSci provides a comprehensive catalog of aging-related cell population changes, featuring a balanced representation of replicates across sexes, a broader age range, and substantially larger cell numbers compared with existing studies."
+
+***
+
+3. AgeAnno (scRNA-seq/scATAC):
+
+_Data was collected, not generated_: collected from Genage, AgingAtlas, Opengene, Digital ageing atlas, Gene Ontology, and an aging study by Chatsirisupachai et al. based on GTEx data.
+
+* scATAC: technique used to profile chromatin accessibility at the single-cell level across the genome. Not relevant to our study.
+
+Tissues: 28 healthy tissues (doesn't specify which)
+
+"AgeAnno is the first database that systematically characterizes aging-related genes across diverse tissue and cell types in humans by analyzing scRNA and scATAC data"
+
+***
+
+4. HCATA (scRNA-seq)
+
+_Data was collected, not generated_: 76 publications totaling 92 million cells and 3,475 tissue-level samples across more than 50 tissue types with ages ranging from 0 to 103 years.
+
+HCATA includes a genome browser that allows users to interactively explore age-related differential expression, as well as functions to explore related pathways at the tissue and cell-type level.
+
+***
+
+5. Kimmet et. al (scRNA-seq)
+
+* Droplet-10x
+
+Tissues: Kidney / Spleen / Lung
+
+"Leveraging matrix factorization and optimal transport methods, we found that both cell identities and tissue environments exert influence on the trajectory and magnitude of aging, with cell identity influence predominating."
+
+***
+
+6. HuTAge (scRNA-seq)
+
+Tabula Sapiens: Droplet+FACS / 10x + Smart-seq 2
+GTEx: primarily bulk, but some Droplet + 10x was used
+
+_Data was collected, not generated_: Integration of cross-tissue age-related information from GTEx with the cross-tissue single-cell information from Tabula Sapiens
+
+Tissues: 24 tissues
+
+"HuTAge aims to (i) provide comprehensive cross-tissue and single-cell transcriptomic data, (ii) facilitate the identification of age-related molecular signatures across various tissues and cell types, and (iii) enable the exploration of age-dependent change s in gene expression, cell-cell interactions, and transcription factor (TF) activities. "
+
