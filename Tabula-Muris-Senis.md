@@ -34,19 +34,6 @@ The cell suspension, from tissue embeded in a liquid suspension, is directed int
 
 Based on this information, the instrument applies a precise electrical charge to the droplet containing the cell of interest. As the charged droplet passes through an electric field, based on its charge it is deflected into a specific collection vessel. For this study, the instrument sorted single, individual cells directly into the wells of 384-well microtiter plates, with each well containing the necessary reagents to immediately lyse the cell and stabilize its RNA.
 
-### Smart-Seq 2 Protocol:
-
-Reverse Transcription: Inside the well, the cell is lysed to release its messenger RNA (mRNA). A primer, which binds to the poly(A) tail found on most mRNA molecules, initiates the synthesis of the first strand of complementary DNA (cDNA) using an enzyme called reverse transcriptase.
-
-Template Switching: When the reverse transcriptase reaches the 5' end of the mRNA, it naturally adds a few extra non-template nucleotides (cytosines), referred as a terminal transferase activity. A specially designed "Template-Switching Oligo" (TSO), which has a guanine-rich end, then binds to these cytosines. The reverse transcriptase enzyme "switches" from the mRNA template to the TSO template and continues synthesizing the cDNA.
-
-Amplification: This clever process results in full-length single-stranded cDNA molecules that have universal primer sequences at both ends, because the sequence of the primer that bound to the mRNA first and the sequence from the TSO are the same. These known sequences are then used to amplify all the cDNA from the cell using PCR (Polymerase Chain Reaction).
-
-Notably Smart-seq 2 does not include the utilization of UMIs (that allow users to control for PCR amplification biases in silico while maintaining full-length transcript coverage), but Smart-seq 3 does.
-> Unique Molecular Identifiers (UMIs) are short, random nucleotide barcodes attached to each RNA or DNA molecule during sequencing library preparation, before PCR amplification. This tagging allows for each original molecule to be individually identified, enabling powerful correction for PCR bias, improved quantification of original transcripts, and accurate counting even in cases where multiple amplification rounds are required—such as in single-cell RNA sequencing.
-
-Also, SS3 remains time-consuming, requiring careful fine-tuning to reach the appropriate balance between internal and UMI-containing reads.
-
 ## Droplet-Based Method
 
 The droplet-based method, on the other hand, was employed for high-throughput analysis, enabling the profiling of a large number of cells. The key features of this method are:
@@ -68,6 +55,24 @@ Droplet Formation: Inside the chip, these three streams are brought together at 
 Capturing Single Cells: The concentration of cells and gel beads is carefully calibrated so that, by random chance (following a Poisson distribution), the vast majority of droplets that contain a cell will contain only one cell and only one gel bead. Most droplets will be empty, and a very small fraction might contain two cells, which are typically filtered out during data analysis (doublets).
 
 Once a droplet is formed, it becomes an independent. The cell is lysed, often through a combination of chemical agents included in the cell suspension buffer and the contents of the Gel Bead which can include lysis agents. The released mRNA, which has a polyadenylated (poly-A) tail, is then captured by the poly(dT) primers on the surface of the Gel Bead. Following this capture, a reverse transcription reaction is performed within the droplet to convert the captured mRNA into more stable complementary DNA (cDNA). During this process, the cell-specific barcode and the UMI from the Gel Bead's oligonucleotides are incorporated into the cDNA.
+
+<img width="1154" height="762" alt="image" src="https://github.com/user-attachments/assets/e29ea7c0-8e90-4d58-a92e-23e50d11b9f5" />
+> Workflow for droplet (top) and plate-based (bottom) single cell sequencing technologies. (Probst et. al 2022)
+
+***
+
+## Smart-Seq 2 Protocol:
+
+Reverse Transcription: Inside the well, the cell is lysed to release its messenger RNA (mRNA). A primer, which binds to the poly(A) tail found on most mRNA molecules, initiates the synthesis of the first strand of complementary DNA (cDNA) using an enzyme called reverse transcriptase.
+
+Template Switching: When the reverse transcriptase reaches the 5' end of the mRNA, it naturally adds a few extra non-template nucleotides (cytosines), referred as a terminal transferase activity. A specially designed "Template-Switching Oligo" (TSO), which has a guanine-rich end, then binds to these cytosines. The reverse transcriptase enzyme "switches" from the mRNA template to the TSO template and continues synthesizing the cDNA.
+
+Amplification: This clever process results in full-length single-stranded cDNA molecules that have universal primer sequences at both ends, because the sequence of the primer that bound to the mRNA first and the sequence from the TSO are the same. These known sequences are then used to amplify all the cDNA from the cell using PCR (Polymerase Chain Reaction).
+
+Notably Smart-seq 2 does not include the utilization of UMIs (that allow users to control for PCR amplification biases in silico while maintaining full-length transcript coverage), but Smart-seq 3 does.
+> Unique Molecular Identifiers (UMIs) are short, random nucleotide barcodes attached to each RNA or DNA molecule during sequencing library preparation, before PCR amplification. This tagging allows for each original molecule to be individually identified, enabling powerful correction for PCR bias, improved quantification of original transcripts, and accurate counting even in cases where multiple amplification rounds are required—such as in single-cell RNA sequencing.
+
+Also, SS3 remains time-consuming, requiring careful fine-tuning to reach the appropriate balance between internal and UMI-containing reads.
 
 ## Smart-seq 3 xpress
 
@@ -126,3 +131,28 @@ VASA-seq's fragmentation step makes it more akin to 3′ or total RNA methods th
 | Smart-seq2/3    | Full-length polyA+ transcripts                  | Polyadenylated mRNAs             | Moderate, some bias         | Plate                     | Moderate                    | Medium                            | Full-length coverage with UMIs in SS3, improved quantification |
 | Smart-seq3xpress| Full-length transcripts with 5′ UMIs             | Polyadenylated mRNAs             | High, similar to Smart-seq3 | Plate                     | High                        | Low-Medium                       | Scalable, low cost, miniaturized, high sensitivity, isoform and allelic resolution |
 
+***
+
+## PLATE VS DROPLET
+
+* Flexibility for Multi-Omics and Additional Assays:
+
+In plate-based workflows, individual cells can be sorted into wells via FACS, enabling integration with protein marker measurements or DNA sequencing from the same cell. It also allows freezing or archiving of cDNA for future studies, useful in clinical or rare sample contexts.
+
+* Lower Throughput but Higher Quality per Cell:
+
+Plate-based methods process hundreds to a few thousand cells, as opposed to droplet methods that profile tens of thousands. This trade-off benefits sensitive applications requiring full-length information or detailed splicing analysis rather than large-scale population profiling.
+
+* Handling and Cost:
+
+Plate-based workflows require more manual handling and specialized equipment (FACS sorters), resulting in higher labor and cost per cell compared to droplet microfluidics, which are more automated and scalable. Which is why there has been a focus on reducing costs and streamlining these workflows (FLASH-seq and Smart-seq 3 xpress).
+
+| Feature                    | Droplet-based                          | Plate-based                 |
+|----------------------------|-------------------------------------|-----------------------------|
+| Detected genes per cell [6] | 200-5000                            | 4000 ~ 8000                 |
+| Detected cells [9]          | 1k-10k per run                     | 1 cell per well             |
+| Processing time [9]         | ~9-10 h                            | ~25 h                      |
+| Type of RNA analyzed        | 3’ – or 5’ end cDNA                | Full-length cDNA            |
+| Others                     | Require immediate processing, UMI-based | Enable collection months before processing |
+
+> Table summarising pro et contra of droplet versus plate-based techniques (Probst et. al 2022)
