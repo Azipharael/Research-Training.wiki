@@ -16,3 +16,113 @@ These indicate a greater presence of senescent cells. For example, the paper not
 
 A low p-value (typically less than 0.05 or 0.01) suggests that the observed enrichment is statistically significant and not due to random chance. The paper does mention that in GSEA analyses, p-values under 0.25 are considered potentially significant.
 
+# Methods:
+
+## FACS-Based Method
+
+For the FACS-based approach, single cells were sorted into microtiter well plates. This method allows for higher sensitivity and captures full-length transcript information. Key aspects of this workflow include:
+
+* Cell Sorting: Fluorescence-activated cell sorting was used to isolate individual cells. 
+* cDNA Synthesis: The Smart-seq2 protocol was utilized for cDNA synthesis, which is known for its high sensitivity and ability to capture full-length transcripts.
+* Library Preparation: An in-house version of the Tn5 tagmentation method was used for library preparation.
+
+This approach is particularly valuable for in-depth characterization of specific cell populations and for applications where full-length transcript information is crucial, such as identifying different isoforms of a gene.
+
+###  Sorting Process:
+
+The cell suspension, from tissue embeded in a liquid suspension, is directed into the FACS machine, which funnels the cells into a stream so they pass one-by-one through a laser beam. The laser excites the fluorescent labels, which are antibodies, on each cell. Detectors measure the light scattered and the fluorescence emitted, providing information about the cell's size, granularity, and the markers it expresses.
+
+Based on this information, the instrument applies a precise electrical charge to the droplet containing the cell of interest. As the charged droplet passes through an electric field, based on its charge it is deflected into a specific collection vessel. For this study, the instrument sorted single, individual cells directly into the wells of 384-well microtiter plates, with each well containing the necessary reagents to immediately lyse the cell and stabilize its RNA.
+
+### Smart-Seq 2 Protocol:
+
+Reverse Transcription: Inside the well, the cell is lysed to release its messenger RNA (mRNA). A primer, which binds to the poly(A) tail found on most mRNA molecules, initiates the synthesis of the first strand of complementary DNA (cDNA) using an enzyme called reverse transcriptase.
+
+Template Switching: When the reverse transcriptase reaches the 5' end of the mRNA, it naturally adds a few extra non-template nucleotides (cytosines), referred as a terminal transferase activity. A specially designed "Template-Switching Oligo" (TSO), which has a guanine-rich end, then binds to these cytosines. The reverse transcriptase enzyme "switches" from the mRNA template to the TSO template and continues synthesizing the cDNA.
+
+Amplification: This clever process results in full-length single-stranded cDNA molecules that have universal primer sequences at both ends, because the sequence of the primer that bound to the mRNA first and the sequence from the TSO are the same. These known sequences are then used to amplify all the cDNA from the cell using PCR (Polymerase Chain Reaction).
+
+Notably Smart-seq 2 does not include the utilization of UMIs (that allow users to control for PCR amplification biases in silico while maintaining full-length transcript coverage), but Smart-seq 3 does.
+> Unique Molecular Identifiers (UMIs) are short, random nucleotide barcodes attached to each RNA or DNA molecule during sequencing library preparation, before PCR amplification. This tagging allows for each original molecule to be individually identified, enabling powerful correction for PCR bias, improved quantification of original transcripts, and accurate counting even in cases where multiple amplification rounds are required—such as in single-cell RNA sequencing.
+
+Also, SS3 remains time-consuming, requiring careful fine-tuning to reach the appropriate balance between internal and UMI-containing reads.
+
+## Droplet-Based Method
+
+The droplet-based method, on the other hand, was employed for high-throughput analysis, enabling the profiling of a large number of cells. The key features of this method are:
+
+* Cell Encapsulation: The GemCode Single-Cell Instrument from 10x Genomics was used to capture single cells in droplet emulsions.
+* Library Construction: The scRNA-seq libraries were constructed using the GemCode Single-Cell 3' Gel Bead and Library V2 Kit. This method focuses on the * 3'-end of transcripts, which is sufficient for gene expression counting.
+
+The high-throughput nature of this method allows for a broad survey of cellular diversity within tissues and organs.
+
+### Cell Encapsulation
+
+Loading the Chip: Three different components are loaded into a microfluidic chip:
+* The suspension of single cells from a dissociated mouse tissue.
+* A suspension of "Gel Beads," which are microscopic hydrogel beads, that are precisely engineered to carry millions of copies of barcoded oligonucleotides. These oligonucleotides are short DNA sequences that contain several key elements: a cell-specific barcode, a unique molecular identifier (UMI), and a primer (commonly a poly(dT) sequence to capture messenger RNA.
+* Immiscible oil, which serves as the continuous phase in which the aqueous droplets are formed.
+
+Droplet Formation: Inside the chip, these three streams are brought together at a channel junction. The instrument carefully controls the flow rates so that as the streams meet, the oil pinches off small, consistent volumes of the aqueous solution, forming droplets.
+
+Capturing Single Cells: The concentration of cells and gel beads is carefully calibrated so that, by random chance (following a Poisson distribution), the vast majority of droplets that contain a cell will contain only one cell and only one gel bead. Most droplets will be empty, and a very small fraction might contain two cells, which are typically filtered out during data analysis (doublets).
+
+Once a droplet is formed, it becomes an independent. The cell is lysed, often through a combination of chemical agents included in the cell suspension buffer and the contents of the Gel Bead which can include lysis agents. The released mRNA, which has a polyadenylated (poly-A) tail, is then captured by the poly(dT) primers on the surface of the Gel Bead. Following this capture, a reverse transcription reaction is performed within the droplet to convert the captured mRNA into more stable complementary DNA (cDNA). During this process, the cell-specific barcode and the UMI from the Gel Bead's oligonucleotides are incorporated into the cDNA.
+
+## Smart-seq 3 xpress
+
+Smart-seq3xpress is a streamlined, miniaturized, and cost-effective version of the Smart-seq3 protocol designed for full-length single-cell RNA sequencing. It retains the high sensitivity and full-transcript coverage of Smart-seq3 but substantially reduces reagent use and shortens library preparation time, enabling higher throughput at lower cost.
+
+## FLASH-seq
+
+The method is compatible with plate-based formats.
+
+This is a full-length single-cell RNA sequencing (scRNA-seq) method with increased sensitivity and reduced hands-on time compared to Smart-seq3, and was built on deliberate modifications and improvements on the SS2 protocol.
+
+* Integrates fast library construction with UMI tagging (especially in FS-UMI, which is the inclusion of UMIs on the TSO sequence), providing high sensitivity and accurate quantification.​
+* Compatible with molecule counting, enables robust full-length transcript analysis, and is cost-effective and automatable.​
+* Yields more genes and isoforms, particularly in low-input cell types, than SS2/SS3 alone—especially when the FS-UMI variant is used.
+
+Specically:
+* combined reverse transcription (RT) and cDNA preamplification
+* replaced the Superscript II reverse transcriptase with the more processive Superscript IV (SSRTIV) and shortened the RT reaction time
+* increased the amount of dCTP (DNA building blocks) to favor the C-tailing activity of SSRTIV and boost template-switching reaction
+* replaced the 3′-terminal locked nucleic acid guanidine in the template-switching oligonucleotide (TSO) (prone to cause strand invasion) with riboguanosine
+* * Strand invasion happens when the unique molecular identifier (UMI) sequence in the template-switching oligonucleotide (TSO) causes mispriming by invading or annealing to complementary sequences upstream on the cDNA, leading to false priming events.
+
+Although FS-LA and Smart-seq3xpress share several similarities, we are of the opinion that the use of oil to prevent reagent evaporation, the minute reaction volume, the longer RT reaction and the separation of RT and PCR make Smart-seq3xpress more complex and less user-friendly than FS.
+
+## VASA-seq
+
+The method is compatible with both plate-based formats and droplet microfluidics, but has been designed with the droplet highthrouput in mind.
+
+* Focused on high sensitivity and versatility for full-length transcript and isoform discovery, also supporting UMI integration for molecule counting if desired.​
+* Rival FLASH-seq in capability for single-cell isoform and SNP-level analysis, especially suited for rare cell types or minute samples needing exhaustive transcript coverage and error correction.​
+> VASA-seq starts with an initial fragmentation step to break down all RNA molecules uniformly. After fragmentation, all RNA molecules are poly(A)-tailed using terminal transferase. This step enables the capture of both polyadenylated and non-polyadenylated RNAs, broadening the transcriptome coverage far beyond what traditional SMART-seq2 does (which relies solely on poly(A) tail selection).
+
+* Workflows are miniaturizable and automatable, ideal for high-resolution studies requiring absolute quantification or intricate isoform/splicing profiling.
+
+Through fragmentation and tailing, VASA-seq captures the entire transcriptome, including coding mRNA, non-coding RNA, pre-mRNA, and unspliced transcripts—something that the original SMART-seq2 protocol does not fully achieve.
+
+This approach allows for more comprehensive detection of splicing variants, intronic reads, and non-polyA RNAs, providing a more global view of the cell's transcriptome.
+
+Because of the initial RNA fragmentation step, VASA-seq does not generate full-length, contiguous cDNA molecules. Instead, it produces a collection of shorter cDNA fragments representing different parts of the transcripts.
+
+Because VASA-seq detects full-length transcripts and larger amounts of unspliced RNA due to the poly(A) tailing of RNA fragments across the transcript length, it can detect nascent transcripts at higher rates than other methodologies
+
+## Comparisons:
+
+FLASH-seq is more a streamlined, optimized evolution of Smart-seq2/3 focused on speed, sensitivity, cost, and correction of protocol issues like strand invasion.
+
+VASA-seq is built on Smart-seq2’s foundation but innovatively modifies the protocol to profile total RNA at single-cell resolution by fragmenting and tailing all RNA, allowing capture of diverse RNA molecules (coding and non-coding) missed by original protocols, essentially expanding the transcriptomic scope significantly.
+
+In contrast, FLASH-seq and Smart-seq2/3 aim to generate full-length cDNA from intact RNA molecules, preserving complete transcript structures, which is optimal for isoform and mutation detection.​
+
+VASA-seq's fragmentation step makes it more akin to 3′ or total RNA methods that analyze transcript regions rather than entire transcripts in one contiguous sequence.
+| Method          | Transcript Coverage                           | RNA Targets                      | Coverage Evenness           | Plate/Droplet Support      | cDNA Yield                  | Protocol Complexity                  | Strength                                         |
+|-----------------|-----------------------------------------------|---------------------------------|----------------------------|---------------------------|-----------------------------|-----------------------------------|--------------------------------------------------|
+| FLASH-seq       | Full-length, uniform across gene               | Polyadenylated mRNAs             | Most even exon coverage     | Plate                     | High                        | Medium                            | High sensitivity, splicing isoforms detection, low bias |
+| VASA-seq        | Fragmented, transcript-wide (not contiguous full-length) | Both polyA+ and non-polyA RNAs including nascent/unspliced | Slightly less even exon coverage | Plate/Droplet (adapted)   | Moderate                    | High                             | Comprehensive total RNA, nascent transcripts detection      |
+| Smart-seq2/3    | Full-length polyA+ transcripts                  | Polyadenylated mRNAs             | Moderate, some bias         | Plate                     | Moderate                    | Medium                            | Full-length coverage with UMIs in SS3, improved quantification |
+| Smart-seq3xpress| Full-length transcripts with 5′ UMIs             | Polyadenylated mRNAs             | High, similar to Smart-seq3 | Plate                     | High                        | Low-Medium                       | Scalable, low cost, miniaturized, high sensitivity, isoform and allelic resolution |
+
