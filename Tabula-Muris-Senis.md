@@ -47,17 +47,22 @@ The high-throughput nature of this method allows for a broad survey of cellular 
 
 Loading the Chip: Three different components are loaded into a microfluidic chip:
 * The suspension of single cells from a dissociated mouse tissue.
-* A suspension of "Gel Beads," which are microscopic hydrogel beads, that are precisely engineered to carry millions of copies of barcoded oligonucleotides. These oligonucleotides are short DNA sequences that contain several key elements: a cell-specific barcode, a unique molecular identifier (UMI), and a primer (commonly a poly(dT) sequence to capture messenger RNA.
+* A suspension of "Gel Beads," which are microscopic hydrogel beads, that are precisely engineered to carry millions of copies of barcoded oligonucleotides. These oligonucleotides are short DNA sequences that contain several key elements: a cell-specific barcode, a unique molecular identifier (UMI), and a primer (commonly a poly(dT) sequence to capture mRNA.
 * Immiscible oil, which serves as the continuous phase in which the aqueous droplets are formed.
 
 Droplet Formation: Inside the chip, these three streams are brought together at a channel junction. The instrument carefully controls the flow rates so that as the streams meet, the oil pinches off small, consistent volumes of the aqueous solution, forming droplets.
 
 Capturing Single Cells: The concentration of cells and gel beads is carefully calibrated so that, by random chance (following a Poisson distribution), the vast majority of droplets that contain a cell will contain only one cell and only one gel bead. Most droplets will be empty, and a very small fraction might contain two cells, which are typically filtered out during data analysis (doublets).
 
-Once a droplet is formed, it becomes an independent. The cell is lysed, often through a combination of chemical agents included in the cell suspension buffer and the contents of the Gel Bead which can include lysis agents. The released mRNA, which has a polyadenylated (poly-A) tail, is then captured by the poly(dT) primers on the surface of the Gel Bead. Following this capture, a reverse transcription reaction is performed within the droplet to convert the captured mRNA into more stable complementary DNA (cDNA). During this process, the cell-specific barcode and the UMI from the Gel Bead's oligonucleotides are incorporated into the cDNA.
-
 <img width="1154" height="762" alt="image" src="https://github.com/user-attachments/assets/e29ea7c0-8e90-4d58-a92e-23e50d11b9f5" />
 > Workflow for droplet (top) and plate-based (bottom) single cell sequencing technologies. (Probst et. al 2022)
+
+***
+## 10x genomics
+
+Uses microfluidic droplet technology to enable high-throughput analysis of thousands to tens of thousands of individual cells per run at single-cell resolution.
+
+Once a droplet is formed, it becomes a GEM. The cell is lysed, often through a combination of chemical agents included in the cell suspension buffer and the contents of the Gel Bead which can include lysis agents. The released mRNA, which has a polyadenylated (poly-A) tail, is then captured by the poly(dT) primers on the surface of the Gel Bead. Following this capture, a reverse transcription reaction is performed within the droplet to convert the captured mRNA into more stable complementary DNA (cDNA). During this process, the cell-specific barcode and the UMI from the Gel Bead's oligonucleotides are incorporated into the cDNA.
 
 ***
 
@@ -124,12 +129,14 @@ VASA-seq is built on Smart-seq2’s foundation but innovatively modifies the pro
 In contrast, FLASH-seq and Smart-seq2/3 aim to generate full-length cDNA from intact RNA molecules, preserving complete transcript structures, which is optimal for isoform and mutation detection.​
 
 VASA-seq's fragmentation step makes it more akin to 3′ or total RNA methods that analyze transcript regions rather than entire transcripts in one contiguous sequence.
-| Method          | Transcript Coverage                           | RNA Targets                      | Coverage Evenness           | Plate/Droplet Support      | cDNA Yield                  | Protocol Complexity                  | Strength                                         |
-|-----------------|-----------------------------------------------|---------------------------------|----------------------------|---------------------------|-----------------------------|-----------------------------------|--------------------------------------------------|
-| FLASH-seq       | Full-length, uniform across gene               | Polyadenylated mRNAs             | Most even exon coverage     | Plate                     | High                        | Medium                            | High sensitivity, splicing isoforms detection, low bias |
-| VASA-seq        | Fragmented, transcript-wide (not contiguous full-length) | Both polyA+ and non-polyA RNAs including nascent/unspliced | Slightly less even exon coverage | Plate/Droplet (adapted)   | Moderate                    | High                             | Comprehensive total RNA, nascent transcripts detection      |
-| Smart-seq2/3    | Full-length polyA+ transcripts                  | Polyadenylated mRNAs             | Moderate, some bias         | Plate                     | Moderate                    | Medium                            | Full-length coverage with UMIs in SS3, improved quantification |
-| Smart-seq3xpress| Full-length transcripts with 5′ UMIs             | Polyadenylated mRNAs             | High, similar to Smart-seq3 | Plate                     | High                        | Low-Medium                       | Scalable, low cost, miniaturized, high sensitivity, isoform and allelic resolution |
+
+| Method           | Transcript Coverage                           | RNA Targets                      | Coverage Evenness           | Plate/Droplet Support      | cDNA Yield                  | Protocol Complexity                  | Strength                                         |
+|------------------|-----------------------------------------------|---------------------------------|----------------------------|----------------------------|-----------------------------|-----------------------------------|--------------------------------------------------|
+| FLASH-seq        | Full-length, uniform across gene               | Polyadenylated mRNAs             | Most even exon coverage     | Plate                      | High                        | Medium                            | High sensitivity, splicing isoforms detection, low bias |
+| VASA-seq         | Fragmented, transcript-wide (not contiguous full-length) | Both polyA+ and non-polyA RNAs including nascent/unspliced | Slightly less even exon coverage | Plate/Droplet (adapted)    | Moderate                    | High                             | Comprehensive total RNA, nascent transcripts detection      |
+| Smart-seq2/3     | Full-length polyA+ transcripts                  | Polyadenylated mRNAs             | Moderate, some bias         | Plate                      | Moderate                    | Medium                            | Full-length coverage with UMIs in SS3, improved quantification |
+| Smart-seq3xpress | Full-length transcripts with 5′ UMIs            | Polyadenylated mRNAs             | High, similar to Smart-seq3 | Plate                      | High                        | Low-Medium                       | Scalable, low cost, miniaturized, high sensitivity, isoform and allelic resolution |
+| 10x Genomics     | 3′ or 5′ end sequencing (not full-length)       | Polyadenylated mRNAs             | Moderate, UMI-enabled       | Droplet                    | High                        | Low                              | Ultra-high throughput, scalable, cost-effective, UMI-based accurate quantification   |
 
 ***
 
