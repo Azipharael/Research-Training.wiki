@@ -76,5 +76,5 @@ Tissues: 24 tissues
 
 https://doi.org/10.7554/eLife.62293
 
-"our analysis highlights the power of scRNA-seq in studying aging and provides a comprehensive catalog of aging-related gene signatures across diverse tissue-cell types."
+"our analysis highlights the power of scRNA-seq in studying aging and provides a comprehensive catalog of aging-related gene signatures across diverse tissue-cell types. we characterized both shared and tissue-cell-specific aging signatures by doing systematic DEGs"
 
