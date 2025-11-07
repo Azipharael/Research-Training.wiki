@@ -30,9 +30,18 @@ This approach is particularly valuable for in-depth characterization of specific
 
 ###  Sorting Process:
 
-The cell suspension, from tissue embeded in a liquid suspension (PBS - phosphate buffered saline buffer), is directed into the FACS machine, which funnels the cells into a stream so they pass one-by-one through a laser beam. The laser excites the fluorescent labels, which are antibodies, on each cell. Detectors measure the light scattered and the fluorescence emitted, providing information about the cell's size, granularity, and the markers it expresses.
+The cell suspension, from tissue embeded in a liquid suspension (PBS - phosphate buffered saline buffer), is directed into the FACS machine, which funnels the cells into a stream so they pass one-by-one through a laser beam. The laser excites the fluorescent labels, which are antibodies, on each cell (but it is not required to use antibodies). Detectors measure the light scattered and the fluorescence emitted, providing information about the cell's size, granularity, and the markers it expresses.
 
 Based on this information, the instrument applies a precise electrical charge to the droplet containing the cell of interest. As the charged droplet passes through an electric field, based on its charge it is deflected into a specific collection vessel. For this study, the instrument sorted single, individual cells directly into the wells of 384-well microtiter plates, with each well containing the necessary reagents to immediately lyse the cell and stabilize its RNA.
+
+#### In the paper:
+
+For most organs, single cells were selected with forward scatter, and dead cells and common cell types were excluded with a single colour channel, often by using viability dyes (e.g., propidium iodide or DAPI) that only penetrate dead or compromised cells.  
+> Forward scatter (FSC) measures the size of cells as they pass through the laser beam. 
+
+Combinations of fluorescent antibodies were used for most organs to enrich for rare cell populations. These antibody panels differ by organ to target unique cell types based on known marker expression. Cells positive for combinations of these markers are positively selected, enriching for cell subsets of interest.
+
+This step is critical in downstream Smart-seq2 by FACS workflows to ensure high purity, viability, and specificity of isolated cells for subsequent RNA profiling.
 
 ## Droplet-Based Method
 
@@ -70,9 +79,12 @@ Once a droplet is formed, it becomes a GEM. The cell is lysed, often through a c
 
 Reverse Transcription: Inside the well, the cell is lysed to release its messenger RNA (mRNA). A primer, which binds to the poly(A) tail found on most mRNA molecules, initiates the synthesis of the first strand of complementary DNA (cDNA) using an enzyme called reverse transcriptase.
 
-Template Switching: When the reverse transcriptase reaches the 5' end of the mRNA, it naturally adds a few extra non-template nucleotides (cytosines), referred as a terminal transferase activity. A specially designed "Template-Switching Oligo" (TSO), which has a guanine-rich end, then binds to these cytosines. The reverse transcriptase enzyme "switches" from the mRNA template to the TSO template and continues synthesizing the cDNA.
+Template Switching: When the reverse transcriptase reaches the 5' end of the mRNA, it naturally adds a few extra non-template nucleotides (cytosines), referred as a terminal transferase activity. A specially designed "Template-Switching Oligo" (TSO), which has a guanine-rich end, then binds to these cytosines. The reverse transcriptase enzyme "switches" from the mRNA template to the TSO template and continues synthesizing the cDNA. The TSO can contain riboguanisines to counter the effects of strand invasion. 
 
 Amplification: This clever process results in full-length single-stranded cDNA molecules that have universal primer sequences at both ends, because the sequence of the primer that bound to the mRNA first and the sequence from the TSO are the same. These known sequences are then used to amplify all the cDNA from the cell using PCR (Polymerase Chain Reaction).
+
+So before starting the sequencing we have full length cDNA strands that cover the whole transcript. But to utilize them efficiently they need to prepared, and for that we do tagmentation to facilitate the streamlined preparation of sequencing libraries from DNA or cDNA for NGS applications. In the paper they used the Nextera workflow which is a DNA library preparation technology developed by Illumina that uses tagmentation.
+> Tagmentation is a DNA library preparation technique used in next-generation sequencing (NGS) workflows that simultaneously fragments DNA and attaches adapter sequences in a single enzymatic step using a transposase enzyme, typically Tn5, loaded with sequencing adapters.
 
 Notably Smart-seq 2 does not include the utilization of UMIs (that allow users to control for PCR amplification biases in silico while maintaining full-length transcript coverage), but Smart-seq 3 does.
 > Unique Molecular Identifiers (UMIs) are short, random nucleotide barcodes attached to each RNA or DNA molecule during sequencing library preparation, before PCR amplification. This tagging allows for each original molecule to be individually identified, enabling powerful correction for PCR bias, improved quantification of original transcripts, and accurate counting even in cases where multiple amplification rounds are required—such as in single-cell RNA sequencing.
@@ -163,3 +175,35 @@ Plate-based workflows require more manual handling and specialized equipment (FA
 | Others                     | Require immediate processing, UMI-based | Enable collection months before processing |
 
 > Table summarising pro et contra of droplet versus plate-based techniques (Probst et. al 2022)
+
+***
+
+# Data Structure
+
+Droplet data is composed of 6 age groups, while FACS is only 3 (3/18 and 24 months).
+
+# Annotation
+
+Data from the 3-month time point—which has previously been published and constitutes the Tabula Muris was used as a basis from which to perform semi-automated cell-type annotation of the data from the additional time points.
+
+# Batch correction
+
+To investigate whether cell annotations were consistent across the entire organism, we used the bbknn batch-alignment algorithm to correct for method-associated batch effects.
+
+# Cellular composition
+
+Because dissociation does not affect all cell types in a tissue equally, changes in the relative composition of a given cell type with age are more meaningful than comparing proportions of different cell types at a single age.
+
+* Bladder: proportion of bladder urothelial cells increases with age. stromal-associated genes (Col1a1, Col1a2, Col3a1 and Dcn) are downregulated while epithelial-associated genes (Krt15, Krt18 and Sfn) are upregulated supporting the compositional observations. The decline of the endothelial population suggests that bladder ageing in mice might be associated with lower organ vascularization. The increase in the leukocyte population could indicate an inflammatory tissue microenvironment. old leukocytes show increased expression of pro-inflammatory markers—such as Cd14, Lgals3 and Tnfrsf12a—and decreased expression of anti-inflammatory markers such as Cd9 and Cd81.
+
+* Kidney: decrease in the relative abundance of mesangial cells, capillary endothelial cells, loop of Henle ascending limb epithelial cells and loop of Henle thick ascending limb epithelial cells. . Both mesangial cells and capillary endothelial cells are core glomerular cells, and the reduction in their relative abundances with age together with a tissue-wide reduction of Egf and Atp1a1 expression suggest an impaired glomerular filtration rate. As with Atp1a1, we see that the expression of Umod increases in a cell type that becomes less abundant with age, leading to an overall reduction of its expression in the organ. 
+
+* Spleen: proportion of T cells decreases with age while the relative amount of plasma cells increases. This is supported by the upregulation of B cell and plasma cell marker genes. Age-related decline of T cell populations has been associated with increased risk of infectious disease and cancer, and our results suggest that such a decline might also occur in the spleen and the mammary gland.
+
+* Liver: age-related decrease in the relative number of hepatocytes, which is supported by the reduction in the expression of albumin. Differential gene expression analysis revealed an increased immune signature, as illustrated by the overexpression of H2-Aa, H2-Ab1, H2-D1, H2-Eb1, Cd74, Lyz2 and others. LSECs have been found to have a reduced endocytic capacity in aged livers, and it has been suggested that LSECs proliferate after injury or that bone-marrow-derived LSEC progenitors are recruited to the liver. This suggests that changes in the gene signatures of LSECs with age are closely linked with the function of these cells in immune response.
+
+* Immune system: changes in clonality for both B cell and T cell repertoires are noteworthy, because they suggest that the immune system of a 24-month-old mouse is less likely to respond to new pathogens. This corroborates literature reports suggesting that older individuals have a higher vulnerability to new infections and lower benefits from vaccination compared with younger individuals.
+
+# Genomic Instability
+
+We focused on genes that were expressed in at least 75% of cells for each age group within a particular tissue, and observed an age-related increase in the number of mutations across all of the organs we analysed. 
