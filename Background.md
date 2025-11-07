@@ -265,3 +265,19 @@ Senolytics are a class of drugs or compounds that selectively target and elimina
 These drugs work by targeting the anti-apoptotic pathways that help senescent cells resist death, thereby inducing their elimination. 
 
 ![fcell-07-00367-g001](https://github.com/user-attachments/assets/26b0ff9d-f554-4493-a986-2765142bced6)
+
+# Genes
+
+## with a positive correlation between ageing and the fraction of cells they are expressed in
+
+* Cdkn2a: p16
+* E2f216
+* Lmnb1
+* Tnf
+* Itgax
+
+## with a negative correlation between ageing and the fraction of cells they are expressed in
+
+* Sirt family
+
+
