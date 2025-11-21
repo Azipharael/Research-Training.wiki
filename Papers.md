@@ -78,3 +78,46 @@ https://doi.org/10.7554/eLife.62293
 
 "our analysis highlights the power of scRNA-seq in studying aging and provides a comprehensive catalog of aging-related gene signatures across diverse tissue-cell types. we characterized both shared and tissue-cell-specific aging signatures by doing systematic DEGs"
 
+***
+
+# Datasets:
+
+All on Smart seq 2
+
+## Kidney - Tabula Muris
+
+* 1828 cells
+* 3 - 18 - 24 months
+
+## Liver - Tabula Muris 
+
+* 2859 cells
+* 3 - 18 - 24 months
+
+## Heart - Tabula Muris
+
+* 9669 cells
+* 3 - 18 - 24 months
+
+## Marrow - Tabula Muris
+
+* 14517 cells
+* 3 - 18 - 24 months
+
+## VASA-seq - Mice
+
+https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE176588
+
+Droplet based single cell that covers teh whole transcript of both nascent and mature mRNAs.
+
+* Time points cover E6.5, E7.5, E8.5 and E9.5 mouse embryo
+* 30 000 cells
+
+## C.elegans
+
+* Young (day one) vs old (day 8)
+* dont specify the total number of cells
+
+https://pmc.ncbi.nlm.nih.gov/articles/PMC9016346/#embj2021109633-sec-0002
+
+## 
