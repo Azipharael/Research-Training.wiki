@@ -27,6 +27,12 @@ Tissues: Brain / BAT / Stomach / Kidney / Jejunum / Ileum / Colon / Perigonadal 
 
 "PanSci provides a comprehensive catalog of aging-related cell population changes, featuring a balanced representation of replicates across sexes, a broader age range, and substantially larger cell numbers compared with existing studies."
 
+"Of note, the number of transcripts detected per nucleus in our dataset is lower than in Tabula Muris Senis (TMS) (a median of 5930 UMIs), likely because of differences in sequencing depth [8950 reads per cell in PanSci versus 850,000 reads per cell in TMS fluorescence-activated cell sorting data and assay type (nuclei in PanSci versus whole cell in TMS)"
+
+https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE247719
+
+https://cells.ucsc.edu/?ds=mouse-pansci
+
 ***
 
 3. AgeAnno (scRNA-seq/scATAC):
@@ -39,6 +45,8 @@ Tissues: 28 healthy tissues (doesn't specify which)
 
 "AgeAnno is the first database that systematically characterizes aging-related genes across diverse tissue and cell types in humans by analyzing scRNA and scATAC data"
 
+couldn't find a link for a dataset
+
 ***
 
 4. HCATA (scRNA-seq)
@@ -46,6 +54,17 @@ Tissues: 28 healthy tissues (doesn't specify which)
 _Data was collected, not generated_: 76 publications totaling 92 million cells and 3,475 tissue-level samples across more than 50 tissue types with ages ranging from 0 to 103 years.
 
 HCATA includes a genome browser that allows users to interactively explore age-related differential expression, as well as functions to explore related pathways at the tissue and cell-type level.
+
+
+***
+
+## covid - human (snRNA-seq)
+
+* On liver, lung heart and kidney.
+
+couldn't understand what sequencing protocol they used but it wasn't 10x or smart seq.
+
+https://singlecell.broadinstitute.org/single_cell/study/SCP1213/covid-19-liver-autopsy-samples
 
 ***
 
@@ -127,3 +146,6 @@ https://pmc.ncbi.nlm.nih.gov/articles/PMC9016346/#embj2021109633-sec-0002
 
 https://singlecell.broadinstitute.org/single_cell/study/SCP2407/single-cell-atlas-of-the-liver-myeloid-compartment-before-and-after-cure-of-chronic-viral-hepatitis#study-visualize
 
+## The single-cell lung cancer atlas (LuCA) -- extended atlas
+
+* 30000 cells not healthy
