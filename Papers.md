@@ -120,4 +120,10 @@ Droplet based single cell that covers teh whole transcript of both nascent and m
 
 https://pmc.ncbi.nlm.nih.gov/articles/PMC9016346/#embj2021109633-sec-0002
 
-## 
+## Liver Hepatitis - human
+
+* Pre and post treatment, not healthy cells
+* 8350 cells
+
+https://singlecell.broadinstitute.org/single_cell/study/SCP2407/single-cell-atlas-of-the-liver-myeloid-compartment-before-and-after-cure-of-chronic-viral-hepatitis#study-visualize
+
