@@ -149,3 +149,7 @@ https://singlecell.broadinstitute.org/single_cell/study/SCP2407/single-cell-atla
 ## The single-cell lung cancer atlas (LuCA) -- extended atlas
 
 * 30000 cells not healthy
+
+## 10x splicing paper
+
+RNA-seq data: GSE226225
