@@ -153,3 +153,28 @@ https://singlecell.broadinstitute.org/single_cell/study/SCP2407/single-cell-atla
 ## 10x splicing paper
 
 RNA-seq data: GSE226225
+
+by characterizing the dynamic changes of the transcriptome of cells undergoing etoposide induced senescence (cancer drug treatment) they discovered two different senescence programms that developed divergentely:
+
+  * one where cells expressed traditional senescence markers such as p16 (CDKN2A) mRNA
+  * one where cells expressed long noncoding RNAs and splicing was dysregulated.
+
+clusters 2, 4 and 7 had basically no control cells, 20% of the RS and more than 50% of both IR and ETO. cluster 2 particularly showed the highest levels of oxidative phosphorylation, while 4 was more closely related to the SASP. 7 showed the upregulation of the classic senescent markers. Representing a hetergoneous senescent cell pop with transcriptomic patterns reflecting that.
+
+cluster 6 showed the most distinct transcriptome with expression of long noncoding RNAs, with reduced expression of oxidative phosphorylation and cell death. But low number of cells so there is lack of depth.
+
+Evidence that the proliferation status at the time of senescence initiation affected the path of senescence, as determined based on the expressed RNAs.
+* in response to ETO the proliferating cells of clusters 6, 1 and 4 shifted their gene expression toward formation of the DDR population of cluster 2 and later progressed to cluster 5, therein adopting a senescence phenotype. While cluster 0 with cell cycle arrest cells perhaps responded to DNA damage and further transitioned to a senescent phenotype.
+* Calculation of the splice ratio for each cell showed increased unspliced RNAs in cluster 5 cells when compared to the rest of the cells
+* The discovery of a negative enrichment score of this gene set in cluster 5 cells suggested that these cells expressed reduced levels of splicing factors compared to all other clusters
+* Most lncRNAs were selectively elevated in cluster 5
+
+For RNA velocity and splice ratio they used bam files with velocyto.py and the seurat package (R).
+
+## using hUSI
+
+The model relies on specific human gene identifiers. Since mouse and human gene expression profiles differ—even among conserved pathways—simply running mouse data through the model without modification will likely result in errors or inaccurate "low senescence" scores because the model won't find the human gene signatures it is looking for.
+
+This is not recommended unless you validate it yourself. Machine learning models are sensitive to the specific relationships and weighting of features. Orthologous genes often have different baseline expression levels and regulatory networks in mice compared to humans, which could render the pre-trained weights of hUSI invalid.
+
+
