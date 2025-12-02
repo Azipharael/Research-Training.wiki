@@ -247,3 +247,42 @@ The cons are: When your "batch" variable is heavily confounded with your biologi
 For complex, non-linear batch effects or integrating multiple datasets. These methods are designed to mix datasets where the batch effect is more complicated than a simple linear shift. They work by adjusting the low-dimensional representation of the data (like the PCA or the neighborhood graph) rather than modifying the expression matrix directly.
 
 The cons are: They are more of a "black box" than a simple regression. They are primarily for integrating different experiments, not necessarily for correcting for a simple biological covariate like sex within a single experiment.
+
+# RNA Velocity
+
+RNA velocity—the time derivative of the gene expression state—can be directly estimated by distinguishing between unspliced and spliced mRNAs in common single-cell RNA sequencing protocols.
+
+RNA velocity is a high-dimensional vector that predicts the future state of individual cells on a timescale of hours.
+
+During development, differentiation occurs on a timescale of hours to days, which is comparable to the typical half-life of mRNA. The relative abundance of nascent (unspliced) and mature (spliced) mRNA can be exploited to estimate the rates of gene splicing and degradation,  without the need for metabolic labelling, as previously shown in bulk.
+
+The substantial number of intronic molecules (from all most sequence protocols that found 15-25% unspliced intronic sequences) and their correlation with the exonic counts suggest that these molecules represent unspliced precursor mRNAs. This was confirmed by metabolic labelling of newly transcribed RNA9 followed by RNA sequencing using oligo-dT-primed  single-cell-tagged reverse transcription (STRT).
+
+* To quantify the time-dependent relationship between the abundance of precursor and mature mRNA, we assumed a simple model for transcriptional dynamics, in which the first time derivative of the spliced mRNA abundance (RNA velocity) is determined by the balance between production of spliced mRNA from unspliced mRNA, and the mRNA degradation.
+
+The estimation of the gene-specific equilibrium coefficient γ is performed using regression on the extreme expression quantiles, ensuring robust estimation even when most of the observed cells are outside of the steady state.
+
+<img width="1380" height="980" alt="image" src="https://github.com/user-attachments/assets/58bb19a2-36eb-402a-90b9-707d1665e843" />
+
+> Orange line: the equilibrium line u = γs representing the steady-state ratio between unspliced (u) and spliced (s) mRNA.
+> Blue curve (Induction): when transcription rate α increases, unspliced mRNA rises first → points lie above the equilibrium line.
+> Green curve (Repression): when α decreases, unspliced mRNA drops first → points lie below the equilibrium line.
+
+This demonstrates how the relative abundance of unspliced vs. spliced transcripts indicates whether a gene is being induced or repressed, forming the basis of RNA velocity.
+
+* However, 11% of genes showed distinct slopes in different subsets of tissues, suggesting tissue-specific alternative splicing  or degradation rates.
+
+To accommodate genes observed far outside of their steady state, we also developed an alternative fit based on gene structure
+
+Cell-specific RNA velocity estimates provide a natural basis for quantitative modelling of cell fates. Metabolic labelling showed that for most genes, changes in the spliced/unspliced ratio would be detectable after 10–100 min
+
+The effective timescale of extrapolation, on the other hand, depends on the biological process that is analysed. Given the linear nature of the extrapolation, however, this predictive timescale will depend on the shape of the gene expression trajectory.
+
+Verified on:
+* Bulk: time course of bulk RNA-seq measurements of the circadian cycle in the mouse liver.
+* Single-cell: single-cell  mRNA-seq data of mouse chromaffin cells13, obtained using SMARTseq2. _Among many other_
+
+Failures in specific cases had several apparent causes, including genes observed exclusively far from equilibrium, uneven contribution of non-coding transcripts, and alternative splicing leading to multiple rates of γ across the measured populations.
+
+The pipeline to perform this analysis is velocyto.py
+
