@@ -1,3 +1,40 @@
+# ScanPy
+
+## tl.score_genes
+
+Scanpy’s tl.score_genes function (adapted from the method introduced by Satija et al., 2015 in Seurat which is a Bioinformatic R package) calculates a score that represents the average expression of a target gene set relative to a randomly selected reference set of genes that have similar average expression levels.
+
+1. Calculation of Average Expression (The Signal)
+
+First, for every single cell, it calculates the average expression of the genes in your specific list (e.g., your SenMayo genes).
+
+2. Grouping Genes by Expression Level (The Binning)
+
+It groups (bins) all genes into distinct categories (bins) based on this average expression (e.g., "Very Low," "Low," "Medium," "High," "Very High"), to prevent bias of very high and very low expressed genes deviating the score.
+
+3. Selection of Control Genes (The Background)
+
+For each gene in your target list, Scanpy randomly selects a specific number of "control" genes (default is ctrl_size=50) from the same expression bin.
+
+* Example: If your list contains Gene A (which is highly expressed), Scanpy picks 50 random genes that are also highly expressed to act as the control for Gene A.
+* If your list contains Gene B (low expression), it picks 50 random genes that are also low expression.
+
+4. Calculation of Control Score
+
+It calculates the average expression of these thousands of control genes (the union of all controls for all target genes) for each cell, which will be the background.
+
+5. Final Scoring (Subtraction)
+
+The final score for cell i is the difference between the signal and the background
+
+How to Interpret the Result:
+
+* Positive Score (> 0): The cell expresses your signature genes more than it expresses random genes of similar average abundance. The cell is "enriched" for this signature.
+
+* Zero Score (~ 0): The cell expresses your signature genes at roughly the same level as random background noise.
+
+* Negative Score (< 0): The cell expresses your signature genes less than expected (the pathway might be suppressed).
+
 # Sequencing methods
 
 ## Bulk RNA Sequencing:
