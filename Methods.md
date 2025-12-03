@@ -323,3 +323,55 @@ Failures in specific cases had several apparent causes, including genes observed
 
 The pipeline to perform this analysis is velocyto.py
 
+# Splicing Analysis
+
+## scQuint
+
+a toolkit for the quantification, visualization, and statistical inference of alternative splicing in full-length scRNA-seq data without the need for annotations.
+
+Adapted from a splicing analysis tool for bulk: LeafCutter, because its quantification yields an embedding that displays less clustering by plate than other methods.
+> the adaptation was restricting to alternative introns which share a common 3’ acceptor site, thereby the alternative splicing events would be equidistant from the 3' end of the transcripts and that are less affected by the coverage bias.
+
+Event type: scQuint defines events as groups of “alternative introns” that share a common 3′ acceptor site (so they all end at the same acceptor but start at different donor sites).
+
+The goal was to: quantify transcript variation in a fashion that would be more robust to coverage differences along the transcript, since they observed that Smart seq 2 data frequently contain sizable fractions of genes with coverage that decays with increasing distance from the 3' ends.
+
+This tool also allows for alternative intron quantification to easily discover novel alternative splicing events, without need for annotations.
+
+The statistical model for testing differential splicing across cell types or conditions was a Dirichlet-Multinomial Generalized Linear Model (GLM) coupled with a likelihood-ratio test (adopted from LeafCutter).
+
+They created a setting where transcript coverage decays with distance from the 3’ in one of the two groups, mirroring a pattern we often saw in the real data analyzed for this paper. Here, scQuint outperforms the other tested methods by a wide margin with performance improving at higher coverages, unlike other methods.
+
+They verified that in most of the observed cases splicing variation is able to differentiate cell types just as well as expression levels.
+
+We also note a striking lack of overlap between the most strongly differentially expressed and spliced genes (Table 2), suggesting that expression and splicing are complementary rather than integrated processes.
+
+Cons:
+* Not recommended for 10x.
+* In the case of even coverage, scQuint, LeafCutter, and BRIE2 perform similarly and do a good job of correctly identifying events, while DTUrtle is slightly behind. scQuint does only slightly worse with low cell counts and low coverage, which is probably a trade-off for the robustness that comes from only using reads from junctions sharing 3’ acceptor sites.
+
+## BRIE
+
+Bayesian regression for isoform estimation, a Bayesian hierarchical model that resolves these problems by learning an informative prior distribution from sequence features.
+
+Event type: BRIE (and BRIE2) primarily models binary alternative events, especially cassette exons, i.e. an exon can be either included or skipped in the mature transcript.
+
+Achieves extremely high sensitivity at low coverage by using informative priors learned directly from data via a (latent) regression model. The regression model couples the task of splicing quantification across different genes, allowing a statistical transfer of information from well-covered genes to less well covered genes, achieving considerable robustness to noise in low coverage.
+
+This architecture effectively enables BRIE to trade off two tasks simultaneously: in the absence of data (dropout genes), the informative prior provides a way of imputing missing data, while for highly covered genes the likelihood term dominates, returning a mixturemodel quantification. For intermediate levels of coverage, BRIE uses Bayes’s theorem to trade off imputation and quantification.
+
+Inputs and evidence: BRIE uses counts of reads that support the exon‑included isoform vs the exon‑skipped isoform (junction reads, exon body reads, etc.), and then uses Bayesian regression to borrow information from features like sequence motifs and gene expression to stabilize ψ estimates in low‑coverage cells.
+
+* BRIE can also be used for differential splicing detection across different data sets. To do so, we compute the evidence ratio (Bayes factor, BF) between a model where the two data sets are treated as replicates (null hypothesis) and an alternative model where the two data sets are treated as separate.
+
+Since BRIE focusses on estimating splicing ratios, it is relatively immune to normalization issues, since it is essentially a relative quantification method.
+
+Cons:
+* BRIE’s use of an informative prior when used with an informative prior learned across several cells, may lead to underestimating splicing heterogeneity at low coverage.
+* BRIE cannot be deployed on all scRNA-seq protocols, as it assumes that sequenced reads can be distributed along whole transcripts.
+
+***
+
+BRIE: binary exon‑centric ψ per event (inclusion vs skipping), strongly tied to annotations and interpretable cassette events.
+
+scQuint: multi‑way intron‑centric composition per cluster (which intron is used among several alternatives), discovered in an annotation‑free, 3′‑acceptor‑anchored way.
