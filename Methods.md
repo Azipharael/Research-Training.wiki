@@ -287,7 +287,7 @@ The cons are: They are more of a "black box" than a simple regression. They are 
 
 # RNA Velocity
 
-RNA velocity—the time derivative of the gene expression state—can be directly estimated by distinguishing between unspliced and spliced mRNAs in common single-cell RNA sequencing protocols.
+Splicing kinetics per gene: For each gene in each cell, RNA velocity fits a model of transcription, splicing, and degradation based on spliced and unspliced counts, then uses the deviation from the expected steady-state ratio to infer an instantaneous rate of change in expression (the “velocity”).
 
 RNA velocity is a high-dimensional vector that predicts the future state of individual cells on a timescale of hours.
 
@@ -324,6 +324,20 @@ Failures in specific cases had several apparent causes, including genes observed
 The pipeline to perform this analysis is velocyto.py
 
 # Splicing Analysis
+
+Splicing analysis measures how different exon–intron combinations are used to produce RNA isoforms from the same gene, usually by quantifying relative usage of alternative segments or junctions.
+
+### Measurements:
+
+* Percent / proportion spliced-in (PSI, Ψ): Fraction of transcripts that include a specific alternative element (e.g., cassette exon, retained intron, alternative splice site) among all transcripts in the data (meaning the ones that either include or skip it).
+
+* Junction or intron usage: Relative read counts assigned to alternative splice junctions or introns within a locus (e.g., proportion of reads using donor A vs donor B), which can be aggregated into event-level or isoform-level measures.
+
+### Features:
+
+* Event-level patterns: Usage of specific AS categories such as exon skipping, intron retention, alternative 5'/3' splice sites, and mutually exclusive exons, often summarized per event, gene, or sample
+
+* Transcript / isoform composition: Relative abundances of full-length isoforms or splice graph paths, giving a distribution over transcript structures per gene and enabling comparison of isoform usage across conditions or cell types.
 
 ## scQuint
 
