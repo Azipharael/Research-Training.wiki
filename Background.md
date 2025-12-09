@@ -282,6 +282,15 @@ These drugs work by targeting the anti-apoptotic pathways that help senescent ce
 
 # Splicing analysis tools
 
+## Exon inclusion
+Exon inclusion means that a particular exon is joined to its neighboring exons in the mature mRNA rather than being skipped. This is a key mode of alternative splicing, where the spliceosome either recognizes an exon as part of the final transcript (inclusion) or bypasses it (skipping), generating different isoforms from the same gene. Factors influencing exon inclusion include splice site strength, presence of exonic splicing enhancers or silencers, binding of RNA‑binding proteins (such as SR proteins and hnRNPs), and the architecture of surrounding introns (length, GC content, secondary structure).
+
+## Intron inclusion (intron retention)
+Intron inclusion usually refers to intron retention, where an intron that is normally spliced out remains in the mature mRNA. Retained introns can introduce premature stop codons, frame shifts, or regulatory elements, often targeting the transcript for nonsense‑mediated decay or changing its localization or translation efficiency. Intron retention can also be a regulated form of alternative splicing used in differentiation, stress responses, and disease, not just a splicing “error.”
+
+## Inclusion at the exon–intron boundary
+At the exon–intron boundaries, inclusion decisions reflect whether the spliceosome defines the splice junction across introns (“intron definition,” favored when introns are short) or across exons (“exon definition,” favored when exons are short and introns are long). These different modes of recognition alter how sensitive an exon is to splice site strength and regulatory elements, which in turn changes its probability of inclusion. Consequently, gene architecture (sizes of exons and flanking introns) can bias whether a given exon is constitutively included, frequently skipped, or subject to regulated inclusion in specific cell types or conditions.
+
 ### BRIE (Bayesian Regression for Isoform Estimation)
 
 Event type:
