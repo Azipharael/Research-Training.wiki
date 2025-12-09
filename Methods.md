@@ -389,3 +389,7 @@ Cons:
 BRIE: binary exon‑centric ψ per event (inclusion vs skipping), strongly tied to annotations and interpretable cassette events.
 
 scQuint: multi‑way intron‑centric composition per cluster (which intron is used among several alternatives), discovered in an annotation‑free, 3′‑acceptor‑anchored way.
+
+## BRIE2
+
+Standard RNA velocity analyses are fully unsupervised, thus discarding available annotations during the (frequently crucial) step of selecting genes for velocity estimates. Instead, we propose to use BRIE2 to detect genes that have differential splicing ratios  (spliced vs unspliced) associated with cell-level covariates, thus providing a biologically  informed approach for selecting features to compute RNA velocities that are associated  with cell transitions. We term these genes as differential momentum genes (DMG), as the  differential splicing ratio implies a departure from the equilibrium between splicing and  degradation rates (i.e. steady-state), likely due to changes in synthesis rate associated with  changes in cell type. Therefore, the DMGs reflect the differential transcriptional activities  between cell groups or states. DMGs detected by BRIE2 are likely to return  more biologically informative angles, thanks to its detection of genes with differential  transcriptional kinetics via the use of annotations.
