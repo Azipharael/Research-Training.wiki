@@ -280,4 +280,80 @@ These drugs work by targeting the anti-apoptotic pathways that help senescent ce
 
 * Sirt family
 
+# Splicing analysis tools
+
+### BRIE (Bayesian Regression for Isoform Estimation)
+
+Event type:
+
+Binary, exon-centric ψ (psi) per event → cassette exon inclusion vs skipping.
+
+Input & dependency:
+
+Strongly reliant on existing transcript annotations.
+
+Interpretability:
+
+Very interpretable because it focuses on canonical cassette exon events.
+
+Model:
+
+Bayesian regression model that links sequence features to splicing outcomes.
+
+Use case:
+
+Detecting differential exon inclusion in well-annotated organisms.
+
+### BRIE2
+
+Think of BRIE2 as BRIE expanded for single-cell data.
+
+Event type:
+
+Still binary exon-centric ψ for cassette exons (inclusion vs skipping).
+
+BUT designed to model cell-level variation across thousands of cells.
+
+Key improvements over BRIE:
+
+Incorporates cell-level covariates (e.g., cell type, pseudotime, treatments).
+
+Uses a variational inference framework → scalable for scRNA-seq.
+
+Moves from predicting ψ from sequence features → to leveraging cell metadata to explain splicing variability.
+
+Interpretability:
+
+Still centered around annotated cassette exons, so results remain intuitive.
+
+→ In other words:
+BRIE = bulk Bayesian psi estimator for known cassette exons.
+BRIE2 = scalable single-cell version of BRIE that models splicing variation across cells using covariates.
+
+### scQuint
+
+Event type:
+
+Multi-way intron-centric definitions (not binary).
+
+Captures which intron is used among several alternatives.
+
+Anchor:
+
+3′-acceptor-anchored, focusing on variation in intron choice relative to the same 3′ acceptor.
+
+Annotation dependency:
+
+Annotation-free — discovers events directly from split reads.
+
+Interpretability:
+
+Interprets splicing as changes in composition of intron usage, not exon inclusion.
+
+Use case:
+
+Great for uncovering novel alternative splicing and more complex isoform structures.
+
+→ Summary:
+scQuint = multi-way, annotation-free, intron-centric splicing quantification optimized for single-cell settings.
 
