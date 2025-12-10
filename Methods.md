@@ -382,7 +382,7 @@ Since BRIE focusses on estimating splicing ratios, it is relatively immune to no
 
 Cons:
 * BRIE’s use of an informative prior when used with an informative prior learned across several cells, may lead to underestimating splicing heterogeneity at low coverage.
-* BRIE cannot be deployed on all scRNA-seq protocols, as it assumes that sequenced reads can be distributed along whole transcripts.
+* BRIE cannot be deployed on all scRNA-seq protocols (not good for classic 10x), as it assumes that sequenced reads can be distributed along whole transcripts.
 
 ***
 
