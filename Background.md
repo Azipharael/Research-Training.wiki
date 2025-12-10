@@ -291,78 +291,10 @@ Intron inclusion usually refers to intron retention, where an intron that is nor
 ## Inclusion at the exon–intron boundary
 At the exon–intron boundaries, inclusion decisions reflect whether the spliceosome defines the splice junction across introns (“intron definition,” favored when introns are short) or across exons (“exon definition,” favored when exons are short and introns are long). These different modes of recognition alter how sensitive an exon is to splice site strength and regulatory elements, which in turn changes its probability of inclusion. Consequently, gene architecture (sizes of exons and flanking introns) can bias whether a given exon is constitutively included, frequently skipped, or subject to regulated inclusion in specific cell types or conditions.
 
-### BRIE (Bayesian Regression for Isoform Estimation)
+| Method | Event Type | Annotation Dependency | Model / Framework | Interpretability | Key Use Case |
+|--------|------------|------------------------|--------------------|-------------------|---------------|
+| **BRIE** (Bayesian Regression for Isoform Estimation) | Binary, exon-centric ψ (cassette exon inclusion vs skipping) | **High** — requires well-annotated transcriptomes | Bayesian regression linking sequence features to splicing outcome | Very interpretable; focuses on canonical cassette exon events | Differential exon inclusion in well-annotated organisms (bulk RNA-seq) |
+| **BRIE2** | Binary cassette-exon ψ, extended to **single-cell** variation | Requires annotations; also uses cell metadata | Variational inference; incorporates cell-level covariates (cell type, pseudotime, treatments) | Still intuitive; still cassette-exon–centric | Scalable single-cell ψ modeling; explaining splicing variation across many cells |
+| **scQuint** | **Multi-way intron-centric** (choice among multiple introns) | **Annotation-free** — discovers events from split reads | Intron-usage composition; 3′-acceptor–anchored event definitions | Interprets splicing via intron choice rather than exon inclusion | Detecting novel / complex splicing, especially in single-cell data |
 
-Event type:
-
-Binary, exon-centric ψ (psi) per event → cassette exon inclusion vs skipping.
-
-Input & dependency:
-
-Strongly reliant on existing transcript annotations.
-
-Interpretability:
-
-Very interpretable because it focuses on canonical cassette exon events.
-
-Model:
-
-Bayesian regression model that links sequence features to splicing outcomes.
-
-Use case:
-
-Detecting differential exon inclusion in well-annotated organisms.
-
-### BRIE2
-
-Think of BRIE2 as BRIE expanded for single-cell data.
-
-Event type:
-
-Still binary exon-centric ψ for cassette exons (inclusion vs skipping).
-
-BUT designed to model cell-level variation across thousands of cells.
-
-Key improvements over BRIE:
-
-Incorporates cell-level covariates (e.g., cell type, pseudotime, treatments).
-
-Uses a variational inference framework → scalable for scRNA-seq.
-
-Moves from predicting ψ from sequence features → to leveraging cell metadata to explain splicing variability.
-
-Interpretability:
-
-Still centered around annotated cassette exons, so results remain intuitive.
-
-→ In other words:
-BRIE = bulk Bayesian psi estimator for known cassette exons.
-BRIE2 = scalable single-cell version of BRIE that models splicing variation across cells using covariates.
-
-### scQuint
-
-Event type:
-
-Multi-way intron-centric definitions (not binary).
-
-Captures which intron is used among several alternatives.
-
-Anchor:
-
-3′-acceptor-anchored, focusing on variation in intron choice relative to the same 3′ acceptor.
-
-Annotation dependency:
-
-Annotation-free — discovers events directly from split reads.
-
-Interpretability:
-
-Interprets splicing as changes in composition of intron usage, not exon inclusion.
-
-Use case:
-
-Great for uncovering novel alternative splicing and more complex isoform structures.
-
-→ Summary:
-scQuint = multi-way, annotation-free, intron-centric splicing quantification optimized for single-cell settings.
 
