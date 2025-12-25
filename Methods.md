@@ -321,7 +321,17 @@ Verified on:
 
 Failures in specific cases had several apparent causes, including genes observed exclusively far from equilibrium, uneven contribution of non-coding transcripts, and alternative splicing leading to multiple rates of γ across the measured populations.
 
-The pipeline to perform this analysis is velocyto.py
+The pipeline to perform this analysis is velocyto.py or STARSolo.
+
+Both tools produce an "unspliced" (intronic) count matrix and a "spliced" (exonic) count matrix.
+
+- An unspliced read is essentially a read that maps to an intron.
+
+- In the context of RNA Velocity, we assume these are nascent (immature) RNAs that are in the process of being made.
+
+- In the context of Intron Retention, we assume these are mature RNAs where the intron was never removed.
+
+- The Limitation: Neither velocyto nor STARsolo are "event-aware." They will tell you that Gene X has 100 intronic reads, but they won't usually distinguish which specific intron is being retained if a gene has ten introns. They aggregate all intronic signal at the gene level.
 
 # Splicing Analysis
 
@@ -395,3 +405,11 @@ scQuint: multi‑way intron‑centric composition per cluster (which intron is u
 Standard RNA velocity analyses are fully unsupervised, thus discarding available annotations during the (frequently crucial) step of selecting genes for velocity estimates. Instead, we propose to use BRIE2 to detect genes that have differential splicing ratios  (spliced vs unspliced) associated with cell-level covariates, thus providing a biologically  informed approach for selecting features to compute RNA velocities that are associated  with cell transitions. We term these genes as differential momentum genes (DMG), as the  differential splicing ratio implies a departure from the equilibrium between splicing and  degradation rates (i.e. steady-state), likely due to changes in synthesis rate associated with  changes in cell type. Therefore, the DMGs reflect the differential transcriptional activities  between cell groups or states. DMGs detected by BRIE2 are likely to return  more biologically informative angles, thanks to its detection of genes with differential  transcriptional kinetics via the use of annotations.
 
 BRIE2 models exon-skipping events and quantifies exon inclusion ratios (PSI) using reads over exons and splice junctions corresponding to inclusion vs exclusion isoforms.
+
+BRIE2 is fundamentally designed to handle "two-component" splicing events. While most tutorials focus on Exon Skipping (SE), the model is mathematically agnostic to the type of event as long as it can be framed as a choice between two isoforms.
+
+- How it works: You can treat Intron Retention as a two-isoform event: Isoform 1 (Intron Retained) vs. Isoform 2 (Intron Spliced).
+
+- Implementation: You would need a GTF file that specifically defines the Intron Retention events you want to quantify. You can use the briekit-event utility to generate these annotations from a standard genome GTF.
+
+- Wait for "Official" Support? While the authors state it is "in principle" applicable and possible, most users primarily use it for Exon Skipping. If you use it for IR, ensure your GTF defines the "retained" and "spliced" regions clearly for the brie-count step
