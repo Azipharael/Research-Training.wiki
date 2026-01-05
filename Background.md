@@ -84,6 +84,8 @@ Senescent cells release senescence-associated secretory phenotype (SASP) factors
 
 Senescent cells can induce macrophages to undergo mesenchymal transition (MMT), a process promoting fibrosis, while senescent macrophages can aggravate tissue fibrosis and inflammation.
 
+Macrophage‑to‑myofibroblast transition (MMT) describes macrophages acquiring myofibroblast‑like, mesenchymal features (α‑SMA, collagen, profibrotic gene expression) and directly contributing to fibrosis.
+
 #### MIF
 
 The MIF (macrophage migration inhibitory factor) pathway appears  critical in the regulation of senescent cell fate and their avoidance of immune clearance during aging.
