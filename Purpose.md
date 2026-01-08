@@ -1,6 +1,6 @@
 **We want to see if can improve the availability and reliability of genetic signatures that can identify senescent cells by checking rna expression levels and rna fidelity, without actually inducing stress.**
 
-Single-cell data enables us to resolve whether gene expression changes observed in bulk experiments are due to changes in gene expression in each cell of the population, or whether the gene expression in each cell stays constant but the number of cells of that type changes, or both.
+Single-cell data enables us to resolve whether gene expression changes observed in large experiments are due to changes in gene expression in each cell of the population, or whether the gene expression in each cell stays constant but the number of cells of that type changes, or both.
 
 The reclassification of what defines senescent cells has been crucial for advancing understanding of their biological processes and relevance. Traditionally, senescence was viewed as a homogeneous cell fate characterized by permanent cell cycle arrest and a few canonical markers. However, recent advances, particularly at the single-cell transcriptomic level, reveal that senescence is a highly heterogeneous and dynamic state comprising diverse "senotypes" or subtypes with distinct molecular features and behaviors.
 
