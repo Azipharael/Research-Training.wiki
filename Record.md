@@ -9,3 +9,20 @@
 9. Reading more papers
 10. Finding out how to start processing the data
 11. Starting with liver smartseq2 data, up until the clustering of gene count data by cell type. 
+
+to retrieve the facs/smart seq 2 data from the publicly available tabula muris senis project:
+- aws s3 ls --no-sign-request s3://czb-tabula-muris-senis/ - to access the files
+- navigate to metadata and downloaded the file: tabula-muris-senis-facs-official-raw-obj__cell-metadata__cleaned_ids__read1_read2.csv
+- filtered the metadata file for only the liver tissue data. there are viable and handpicked cells, but since every single 3months cell is handpicked we need to generate bam files for every single liver cell
+- generate bam files since the data only has fastq files
+- modules needed for the bam creation:
+
+| Software        | Purpose                                | Version Notes                           |
+| --------------- | -------------------------------------- | --------------------------------------- |
+| **STAR**        | Splice-aware aligner (produces BAMs)   | ≥2.7 recommended for single-cell        |
+| **AWS CLI**     | Stream FASTQs from S3                  | Version 2+ supports `--no-sign-request` |
+| **samtools**    | Index BAMs, QC                         | Optional but highly recommended         |
+| **bash**        | Supports process substitution `<(...)` | Standard on SLURM clusters              |
+| **gzip / zcat** | Decompress gzipped FASTQs              | Usually pre-installed                   |
+
+- the fastq files will be streamed since the data is too large to be wholly downloaded and the bam files will be generated and saved locally.
