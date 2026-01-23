@@ -413,3 +413,9 @@ BRIE2 is fundamentally designed to handle "two-component" splicing events. While
 - Implementation: You would need a GTF file that specifically defines the Intron Retention events you want to quantify. You can use the briekit-event utility to generate these annotations from a standard genome GTF.
 
 - Wait for "Official" Support? While the authors state it is "in principle" applicable and possible, most users primarily use it for Exon Skipping. If you use it for IR, ensure your GTF defines the "retained" and "spliced" regions clearly for the brie-count step
+
+# To access SLURM Oeiras
+
+- ssh lucasfaria@slurmnas.igc.gulbenkian.pt
+
+- pass: Estigma12345! 
