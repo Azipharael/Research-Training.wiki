@@ -26,3 +26,8 @@ to retrieve the facs/smart seq 2 data from the publicly available tabula muris s
 | **gzip / zcat** | Decompress gzipped FASTQs              | Usually pre-installed                   |
 
 - the fastq files will be streamed since the data is too large to be wholly downloaded and the bam files will be generated and saved locally.
+
+A Note for your BRIE2 Step:
+When you eventually run BRIE2, it will ask for a reference file.
+You should provide BRIE2 with a GTF file or a BRIE-pre-processed index.
+Crucial: Use the exact same GTF file (gencode.vM25.annotation.gtf) that you used to build the STAR index. If the chromosome names or gene IDs don't match perfectly between the BAM and the BRIE reference, the analysis will fail.
