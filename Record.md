@@ -62,3 +62,18 @@ In 18-month-old liver cells, the same gene starts skipping Exon 5 (Ψ≈0.2).
 Result: The older liver is now making a shorter version of that metabolic protein, which might be less efficient at processing toxins.
 
 In summary: You are mapping the landscape of RNA splicing changes in the aging liver at single-cell resolution. This allows you to see if aging affects the quality of the transcripts (splicing) rather than just the quantity (gene expression).
+
+-The "Mouse Features" Files
+mouse_features.filtered.csv.gz
+mouse_features.lenient.csv.gz
+
+-SE (Skipped Exon) Files
+SE.filtered.gtf.gz
+SE.lenient.gtf.gz
+
+How BRIE2 uses them: When a single cell has very few reads, BRIE2 looks at these features to make a "smart guess." For example, if an exon has very weak splice sites, BRIE2's Bayesian model starts with a "prior" assumption that the exon is likely to be skipped unless the sequencing data proves otherwise.
+
+Genome Assembly: GRCm38 (which is the Ensembl name for mm10).
+Annotation Version: GENCODE vM25.
+This confirms you are working with the Mouse genome on the most widely used stable assembly (mm10).
+
