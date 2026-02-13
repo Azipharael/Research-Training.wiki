@@ -77,3 +77,5 @@ Genome Assembly: GRCm38 (which is the Ensembl name for mm10).
 Annotation Version: GENCODE vM25.
 This confirms you are working with the Mouse genome on the most widely used stable assembly (mm10).
 
+Since your STAR index was built with GRCm38 and your BRIE2 annotations (vM17) are also for GRCm38, the physical coordinates (e.g., chromosome 1, position 4,500,000 to 4,500,200) point to the exact same piece of DNA.
+
