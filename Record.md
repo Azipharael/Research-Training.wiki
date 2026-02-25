@@ -206,6 +206,70 @@ This could contribute to:
 
 ---
 
+
+This ensures coordinate compatibility with TMS.
+
+---
+
+## 4. STAR Alignment
+
+Each Smart-seq2 cell was aligned independently using STAR.
+
+Key parameters:
+
+- `--twopassMode Basic`
+- `--outSAMtype BAM SortedByCoordinate`
+- Splice-aware alignment enabled
+- Multimappers filtered
+
+Output per cell:
+
+- `Aligned.sortedByCoord.out.bam`
+- `SJ.out.tab`
+- `Log.final.out`
+
+BAM files stored at:
+/ifs/igc/folders/RRA/lucasfaria/project/bam_files
+
+
+These BAMs are:
+
+- Coordinate sorted
+- Splice-aware
+- Suitable for splicing quantification
+
+---
+
+## 5. Inputs Prepared for BRIE2
+
+BRIE2 requires:
+
+1. BAM files
+2. Gene annotation (GTF)
+3. Optional event definitions
+4. Cell-level covariates
+
+From our pipeline:
+
+- BAMs → generated via STAR
+- GTF → GENCODE M25
+- Metadata → filtered liver Smart-seq2 table
+
+We now have:
+
+Aligned transcriptomic reads + gene annotation + cell metadata  
+→ Ready for BRIE2 probabilistic splicing modeling.
+
+---
+
+## Current Status
+
+Raw FASTQs  
+→ Genome-aligned splice-aware BAMs  
+→ BRIE2-ready inputs
+
+Next step: BRIE2 isoform quantification and differential splicing modeling.
+
 ## Measuring Splicing with BRIE2
 
 Splicing is quantified using BRIE2.
