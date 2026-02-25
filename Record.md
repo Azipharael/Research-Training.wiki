@@ -472,5 +472,4 @@ Genome reference:
 
 Goal:
 
-Determine whether aging alters the **structure of RNA transcripts** and therefore changes the proteins produced by liver cells.
-
+Determine whether aging alters the **structure of RNA transcripts** and therefore changes the proteins produced by liver cells
