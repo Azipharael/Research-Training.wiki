@@ -89,5 +89,39 @@ This is a Quantification-Only run. It assumes the counting is already done and f
 
 It transforms raw read counts into a structured biological results file (brie_quant_results.h5ad). This file is the one you eventually load into your Jupyter Notebook to find your "Master Regulator" splicing factors like Hnrnpa2b1 and Srsf2.
 
+# Intron retention annotation file creation
 
+Summary of the BRIEKIT Annotation Pipeline
 
+1. The Goal
+
+The primary goal of this script is to prepare the reference files necessary to run BRIE2 for splicing quantification. Specifically, it identifies potential alternative splicing events—Skipped Exons (SE) and Retained Introns (RI)—across the entire mouse genome and calculates the molecular "signatures" (sequence features) that BRIE2 uses to improve its statistical accuracy.
+
+2. Input & Output Files
+
+- Input Files:
+gencode.vM25.annotation.gtf: The master gene map (coordinates of all known genes and transcripts).
+GRCm38.primary_assembly.genome.fa: The reference DNA sequence of the mouse genome.
+briekit.sif: The Singularity container housing the software.
+
+Output Files (The "BRIE2 Bundle"):
+- RI.anno.gtf & SE.anno.gtf: Maps containing the exact coordinates of the alternative splicing events.
+- RI.feature.csv & SE.feature.csv: Data tables containing sequence-based features (like splice site strength and GC content) for every event.
+
+3. Key Parameters Used
+
+--types SE,RI: This tells the tool to look for "Skipped Exons" and "Retained Introns" (Intron Retention).
+
+-p 16: Matches the 16 CPUs requested in the SLURM header to allow for fast, parallel processing of the large Gencode database.
+
+--bind /ifs,/data: A critical container parameter that allows the Singularity "virtual environment" to access your specific data folders on the HPC.
+
+4. Why are we NOT applying the filtering yet?
+
+We have intentionally bypassed the briekit-event-filter step for the following reasons:
+
+- Length Constraints: The default filter is designed for exons and automatically discards any "alternative" region longer than 450bp. Since introns are frequently thousands of base pairs long, the filter would likely delete the vast majority of your Intron Retention (RI) data.
+
+- Preservation of Data: Filtering is "destructive"—once a gene is filtered out here, BRIE2 can never see it. By skipping the filter, we ensure a comprehensive mapping of every possible event in the Gencode annotation.
+
+- Downstream Control: It is safer to quantify everything first and then apply filters later (based on read counts or statistical significance) rather than losing potentially valuable long-intron data before the analysis even begins.
