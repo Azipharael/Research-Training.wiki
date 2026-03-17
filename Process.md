@@ -125,3 +125,7 @@ We have intentionally bypassed the briekit-event-filter step for the following r
 - Preservation of Data: Filtering is "destructive"—once a gene is filtered out here, BRIE2 can never see it. By skipping the filter, we ensure a comprehensive mapping of every possible event in the Gencode annotation.
 
 - Downstream Control: It is safer to quantify everything first and then apply filters later (based on read counts or statistical significance) rather than losing potentially valuable long-intron data before the analysis even begins.
+
+## In regards to the briekit performance and output of the annotation and feature (prior) files for the brie2 intron retention quantification:
+
+plicing quantification was performed using BRIE2. For Intron Retention (RI) events, the model was implemented using a flat (uninformative) prior. This approach was chosen because sequence feature extraction for Retained Introns is restricted in BRIEkit v0.2.2 due to the 'exon triplet' requirement, and because the high read coverage typically associated with intronic regions allows for robust, data-driven PSI estimation without the need for sequence-based priors
